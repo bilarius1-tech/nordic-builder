@@ -197,7 +197,7 @@ function nb_yandex_callback() {
   $stmt->execute([':yid' => $yandexId]);
   $existing = $stmt->fetch();
 
-  $adminEmail = nb_env('NB_ADMIN_EMAIL', 'bilariuss@yandex.ru');
+  $adminEmail = nb_env('NB_ADMIN_EMAIL', 'admin@nordic-builder.local');
 
   if ($existing) {
     $role = $existing['role'];
