@@ -1,0 +1,18 @@
+{
+  "widgets": [
+    {
+      "name": "source",
+      "title": "Instant Builder Source",
+      "type": "component",
+      "controller": "instant_builder",
+      "description": "Нативный widget для вывода news/articles/catalog/team через provider-компонента."
+    },
+    {
+      "name": "template_slot",
+      "title": "Instant Builder Template Slot",
+      "type": "component",
+      "controller": "instant_builder",
+      "description": "Widget-слот для встраивания template zone и дальнейшей привязки builder схемы."
+    }
+  ]
+}

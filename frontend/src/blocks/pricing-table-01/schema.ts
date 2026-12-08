@@ -1,0 +1,232 @@
+import type { BlockSchema } from '@/types'
+import { makeSectionSkinSchema } from '@/blocks/_shared/sectionSkinSchema'
+
+export const pricingTable01Schema: BlockSchema = {
+  ...makeSectionSkinSchema({ backgroundSection: 'background', contentSection: 'content', includeTextColorOverrides: true }),
+
+  accentColor: {
+    type: 'color',
+    label: 'Акцентный цвет',
+    default: '#2C5F2D',
+    section: 'other',
+    tab: 'layout',
+    group: 'Цвета',
+    groupOrder: 10,
+    order: 10,
+  },
+
+  styleVariant: {
+    type: 'select',
+    label: 'Стиль',
+    default: 'classic',
+    section: 'other',
+    tab: 'layout',
+    group: 'Блок',
+    groupOrder: 5,
+    options: [{ label: 'Classic', value: 'classic' }],
+    order: 5,
+    advanced: true,
+  },
+
+  title: {
+    type: 'text',
+    label: 'Заголовок',
+    default: 'Сравнение тарифов',
+    section: 'content',
+    tab: 'content',
+    group: 'Хедер',
+    groupOrder: 10,
+    order: 10,
+  },
+  subtitle: {
+    type: 'textarea',
+    label: 'Подзаголовок',
+    default: 'Матрица фич и цен. На мобиле — аккордеон по тарифам.',
+    rows: 3,
+    section: 'content',
+    tab: 'content',
+    group: 'Хедер',
+    groupOrder: 10,
+    order: 20,
+  },
+
+  billingEnabled: {
+    type: 'boolean',
+    label: 'Показывать переключатель периода',
+    default: true,
+    section: 'content',
+    tab: 'content',
+    group: 'Периоды',
+    groupOrder: 20,
+    order: 30,
+  },
+  billingDefaultPeriodId: {
+    type: 'text',
+    label: 'Период по умолчанию (id)',
+    default: 'monthly',
+    section: 'content',
+    tab: 'content',
+    group: 'Периоды',
+    groupOrder: 20,
+    description: 'Должен совпадать с id в “Периоды”. Например: monthly / yearly.',
+    order: 40,
+    advanced: true,
+    showIf: (d) => d?.billingEnabled !== false,
+  },
+  billingPeriods: {
+    type: 'repeater',
+    label: 'Периоды',
+    section: 'content',
+    tab: 'content',
+    group: 'Периоды',
+    groupOrder: 20,
+    fields: {
+      id: { type: 'text', label: 'ID', default: 'monthly', order: 10, advanced: true },
+      label: { type: 'text', label: 'Название', default: 'Месяц', order: 20 },
+    },
+    order: 50,
+    showIf: (d) => d?.billingEnabled !== false,
+  },
+
+  mobileMode: {
+    type: 'select',
+    label: 'Мобильный режим',
+    default: 'accordion',
+    section: 'other',
+    tab: 'layout',
+    group: 'Лейаут',
+    groupOrder: 30,
+    options: [
+      { label: 'Аккордеон', value: 'accordion' },
+      { label: 'Горизонтальный скролл', value: 'scroll' },
+    ],
+    order: 10,
+  },
+
+  stickyHeader: {
+    type: 'boolean',
+    label: 'Липкая шапка (desktop)',
+    default: true,
+    section: 'other',
+    tab: 'layout',
+    group: 'Лейаут',
+    groupOrder: 30,
+    order: 20,
+  },
+  showPrices: {
+    type: 'boolean',
+    label: 'Показывать цены',
+    default: true,
+    section: 'other',
+    tab: 'layout',
+    group: 'Видимость',
+    groupOrder: 40,
+    order: 30,
+  },
+  showCtas: {
+    type: 'boolean',
+    label: 'Показывать CTA',
+    default: true,
+    section: 'other',
+    tab: 'layout',
+    group: 'Видимость',
+    groupOrder: 40,
+    order: 40,
+  },
+
+  plans: {
+    type: 'repeater',
+    label: 'Тарифы (колонки)',
+    section: 'content',
+    tab: 'content',
+    group: 'Тарифы',
+    groupOrder: 30,
+    fields: {
+      id: { type: 'text', label: 'ID', default: 'plan', order: 10, advanced: true },
+      name: { type: 'text', label: 'Название', default: 'Тариф', order: 20 },
+      badgeText: { type: 'text', label: 'Бейдж', default: '', order: 30 },
+      isFeatured: { type: 'boolean', label: 'Выделить как главный', default: false, order: 40 },
+
+      priceByPeriod: {
+        type: 'object',
+        label: 'Цены по периодам',
+        order: 50,
+        fields: {
+          monthly: {
+            type: 'object',
+            label: 'Monthly',
+            order: 10,
+            fields: {
+              priceText: { type: 'text', label: 'Цена', default: '9 990 ₽', order: 10 },
+              oldPriceText: { type: 'text', label: 'Старая цена', default: '', order: 20 },
+            },
+          },
+          yearly: {
+            type: 'object',
+            label: 'Yearly',
+            order: 20,
+            fields: {
+              priceText: { type: 'text', label: 'Цена', default: '89 000 ₽', order: 10 },
+              oldPriceText: { type: 'text', label: 'Старая цена', default: '', order: 20 },
+            },
+          },
+        },
+      },
+
+      ctaLabel: { type: 'text', label: 'CTA: текст', default: 'Заявка', section: 'links', order: 60 },
+      ctaLink: { type: 'link', label: 'CTA: ссылка', section: 'links', order: 70 },
+    },
+    order: 60,
+  },
+
+  rows: {
+    type: 'repeater',
+    label: 'Строки таблицы',
+    section: 'content',
+    tab: 'content',
+    group: 'Таблица',
+    groupOrder: 40,
+    fields: {
+      kind: {
+        type: 'select',
+        label: 'Тип строки',
+        default: 'feature',
+        order: 10,
+        options: [
+          { label: 'Фича', value: 'feature' },
+          { label: 'Раздел', value: 'group' },
+        ],
+      },
+      label: { type: 'text', label: 'Название', default: 'Фича', order: 20 },
+      hint: {
+        type: 'text',
+        label: 'Подсказка (tooltip)',
+        default: '',
+        order: 30,
+        showIf: (d) => String((d as any)?.kind || '') === 'feature',
+      },
+      cells: {
+        type: 'repeater',
+        label: 'Ячейки (по порядку тарифов)',
+        showIf: (d) => String((d as any)?.kind || '') === 'feature',
+        order: 40,
+        fields: {
+          kind: {
+            type: 'select',
+            label: 'Тип',
+            default: 'bool',
+            order: 10,
+            options: [
+              { label: 'Да/Нет', value: 'bool' },
+              { label: 'Текст', value: 'text' },
+              { label: '—', value: 'none' },
+            ],
+          },
+          bool: { type: 'boolean', label: 'Да?', default: true, order: 20, showIf: (d) => String((d as any)?.kind || '') === 'bool' },
+          text: { type: 'text', label: 'Текст', default: 'Значение', order: 30, showIf: (d) => String((d as any)?.kind || '') === 'text' },
+        },
+      },
+    },
+    order: 70,
+  },
+}

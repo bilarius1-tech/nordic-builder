@@ -1,0 +1,55 @@
+import type { BlockSchema } from '@/types'
+import { makeSectionSkinSchema } from '@/blocks/_shared/sectionSkinSchema'
+
+export const catalogCards01Schema: BlockSchema = {
+  ...makeSectionSkinSchema({ backgroundSection: 'background', contentSection: 'content' }),
+  title: {
+    type: 'text',
+    label: 'Заголовок',
+    section: 'content',
+    tab: 'content',
+    group: 'Текст',
+    groupOrder: 10,
+    order: 10,
+    default: 'Популярные позиции',
+  },
+  subtitle: {
+    type: 'textarea',
+    label: 'Подзаголовок',
+    section: 'content',
+    tab: 'content',
+    group: 'Текст',
+    groupOrder: 10,
+    order: 20,
+    rows: 3,
+    default: 'Карточки каталога можно заполнять вручную или получать live из InstantCMS.',
+  },
+  showPrice: {
+    type: 'boolean',
+    label: 'Показывать цену',
+    section: 'other',
+    tab: 'layout',
+    group: 'Карточки',
+    groupOrder: 20,
+    order: 10,
+    default: true,
+  },
+  items: {
+    type: 'repeater',
+    label: 'Карточки каталога',
+    section: 'content',
+    tab: 'content',
+    group: 'Каталог',
+    groupOrder: 20,
+    order: 10,
+    fields: {
+      image: { type: 'image', label: 'Изображение', order: 10, recommendedSize: '1200x900', aspectRatio: 4 / 3 },
+      alt: { type: 'text', label: 'ALT', order: 20, default: 'Изображение товара' },
+      title: { type: 'text', label: 'Название', order: 30, default: 'Название товара' },
+      excerpt: { type: 'textarea', label: 'Описание', order: 40, rows: 3, default: 'Короткое описание товара.' },
+      price: { type: 'text', label: 'Цена', order: 50, default: 'от 100 000 ₽' },
+      badgesText: { type: 'text', label: 'Бейджи через запятую', order: 60, default: '' },
+      link: { type: 'link', label: 'Ссылка', order: 70 },
+    },
+  },
+}

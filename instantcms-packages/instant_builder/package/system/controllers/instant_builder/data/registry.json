@@ -1,0 +1,64 @@
+{
+  "sources": [
+    {
+      "entityType": "news",
+      "label": "Новости",
+      "contentTypes": [
+        { "id": "news", "label": "Новости сайта", "entityType": "news" }
+      ],
+      "categories": [
+        { "id": "company-news", "label": "Новости компании", "entityType": "news", "contentTypeId": "news" },
+        { "id": "product-updates", "label": "Обновления продукта", "entityType": "news", "contentTypeId": "news" },
+        { "id": "events", "label": "События", "entityType": "news", "contentTypeId": "news" }
+      ],
+      "supportedSorts": ["date_desc", "date_asc", "popular", "manual"],
+      "supportsFeaturedOnly": true,
+      "normalizedFields": ["id", "title", "excerpt", "image", "url", "publishedAt", "category", "badges"]
+    },
+    {
+      "entityType": "articles",
+      "label": "Статьи",
+      "contentTypes": [
+        { "id": "articles", "label": "Статьи", "entityType": "articles" }
+      ],
+      "categories": [
+        { "id": "guides", "label": "Гайды", "entityType": "articles", "contentTypeId": "articles" },
+        { "id": "architecture", "label": "Архитектура", "entityType": "articles", "contentTypeId": "articles" },
+        { "id": "cases", "label": "Кейсы", "entityType": "articles", "contentTypeId": "articles" }
+      ],
+      "supportedSorts": ["date_desc", "date_asc", "popular", "manual"],
+      "supportsFeaturedOnly": true,
+      "normalizedFields": ["id", "title", "excerpt", "image", "url", "publishedAt", "category", "badges"]
+    },
+    {
+      "entityType": "catalog",
+      "label": "Каталог",
+      "contentTypes": [
+        { "id": "catalog", "label": "Каталог", "entityType": "catalog" }
+      ],
+      "categories": [
+        { "id": "stairs", "label": "Лестницы", "entityType": "catalog", "contentTypeId": "catalog" },
+        { "id": "furniture", "label": "Мебель", "entityType": "catalog", "contentTypeId": "catalog" },
+        { "id": "featured", "label": "Популярное", "entityType": "catalog", "contentTypeId": "catalog" }
+      ],
+      "supportedSorts": ["date_desc", "date_asc", "popular", "manual"],
+      "supportsFeaturedOnly": true,
+      "normalizedFields": ["id", "title", "excerpt", "image", "url", "publishedAt", "category", "badges"]
+    },
+    {
+      "entityType": "team",
+      "label": "Команда",
+      "contentTypes": [
+        { "id": "team", "label": "Команда", "entityType": "team" }
+      ],
+      "categories": [
+        { "id": "management", "label": "Руководство", "entityType": "team", "contentTypeId": "team" },
+        { "id": "design", "label": "Дизайн", "entityType": "team", "contentTypeId": "team" },
+        { "id": "engineering", "label": "Разработка", "entityType": "team", "contentTypeId": "team" }
+      ],
+      "supportedSorts": ["manual", "popular", "date_desc", "date_asc"],
+      "supportsFeaturedOnly": true,
+      "normalizedFields": ["id", "title", "excerpt", "image", "url", "publishedAt", "category", "badges"]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+export const advantagesMagazine11Default = {
+  backgroundPreset: 'light',
+  backgroundColor: '#FFFFFF',
+  autoTone: true,
+  tone: 'dark',
+  useCustomTextColors: false,
+  textColor: '#0B1220',
+  mutedTextColor: '#64748B',
+
+  overrides: { elements: {} },
+
+  kicker: 'Доказано на практике',
+  title: 'Преимущества, которые подтверждены результатом',
+  titleTag: 'h2',
+  subtitle: 'Короткие истории клиентов, цифры и конкретные эффекты. Блок легко масштабируется под вашу нишу.',
+
+  typography: {
+    titleDesktopPx: 44,
+    titleMobilePx: 30,
+    subtitleDesktopPx: 20,
+    subtitleMobilePx: 18,
+  },
+
+  accentColor: '#2C5F2D',
+  columnsDesktop: '2',
+
+  items: [
+    {
+      id: 'proof-1',
+      label: 'КЕЙС',
+      title: 'Сократили время запуска на 60%',
+      text: 'Собрали лендинг за вечер и перевели трафик без потери качества.',
+      result: '+2.4x лидов',
+      name: 'Мария Кузнецова',
+      role: 'Маркетолог, Nordic Studio',
+      photo: '/2148518429.jpg',
+      link: { kind: 'none', href: '' },
+    },
+    {
+      id: 'proof-2',
+      label: 'ОТЗЫВ',
+      title: 'Контент стал выглядеть дороже',
+      text: 'Визуальный стиль единый — аудитория видит бренд с первого касания.',
+      result: '+38% к вовлечению',
+      name: 'Илья Орлов',
+      role: 'Контент‑продюсер',
+      photo: '/2148831192.jpg',
+      link: { kind: 'none', href: '' },
+    },
+    {
+      id: 'proof-3',
+      label: 'ПРАКТИКА',
+      title: 'От идеи до публикации — за 2 часа',
+      text: 'Шаблоны и блоки позволяют выпускать материалы без лишней рутины.',
+      result: '−45% времени',
+      name: 'Екатерина Зайцева',
+      role: 'SMM‑стратег',
+      photo: '/2148763899.jpg',
+      link: { kind: 'none', href: '' },
+    },
+    {
+      id: 'proof-4',
+      label: 'КОМАНДА',
+      title: 'Единый стандарт для 5 отделов',
+      text: 'Согласование упростилось: видим, что блоки работают на общий стиль.',
+      result: '−30% правок',
+      name: 'Андрей Лебедев',
+      role: 'Руководитель маркетинга',
+      photo: '/2148518432.jpg',
+      link: { kind: 'none', href: '' },
+    },
+  ],
+}

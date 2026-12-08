@@ -1,0 +1,1860 @@
+{
+  "version": 1,
+  "source": "frontend/src/overrides/blockOverridesRegistry.ts",
+  "contractOnly": true,
+  "contractBlocks": [
+    "about-team-spread-01",
+    "faq-accordion-01",
+    "hero-centered-02",
+    "hero-portfolio-01",
+    "hero-split-image-01",
+    "test-kitchen-sink-01"
+  ],
+  "standard": {
+    "requiredElements": [
+      "title",
+      "subtitle"
+    ],
+    "requiredQuickFieldsByKind": {
+      "text": [
+        "fontSizePx",
+        "color"
+      ],
+      "button": [
+        "link",
+        "bgColor",
+        "textColor"
+      ]
+    },
+    "allowedFieldsByKind": {
+      "text": [
+        "fontSizePx",
+        "align",
+        "paddingY",
+        "paddingX",
+        "color",
+        "weight",
+        "letterSpacing",
+        "lineHeight"
+      ],
+      "button": [
+        "size",
+        "bgColor",
+        "bgOpacity",
+        "textColor",
+        "fontSizePx",
+        "weight",
+        "letterSpacing",
+        "lineHeight",
+        "paddingY",
+        "paddingX",
+        "link",
+        "borderColor",
+        "radius"
+      ],
+      "surface": [
+        "bgColor",
+        "bgOpacity",
+        "borderColor",
+        "radius",
+        "shadow",
+        "paddingY",
+        "paddingX",
+        "mediaFit",
+        "mediaOpacity",
+        "mediaOverlayColor",
+        "mediaOverlayOpacity"
+      ]
+    }
+  },
+  "blocks": {
+    "test-kitchen-sink-01": {
+      "entryFn": "testKitchenSink01OverridesEntry",
+      "order": [
+        "kicker",
+        "title",
+        "subtitle",
+        "panel",
+        "mediaSurface",
+        "body",
+        "primaryButton",
+        "secondaryButton"
+      ],
+      "elements": {
+        "kicker": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "title": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "subtitle": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "panel": {
+          "kind": "surface",
+          "fields": {
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            },
+            "shadow": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "mediaSurface": {
+          "kind": "surface",
+          "fields": {
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            },
+            "shadow": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "mediaFit": {
+              "quickOnCanvas": true
+            },
+            "mediaOpacity": {
+              "quickOnCanvas": true
+            },
+            "mediaOverlayColor": {
+              "quickOnCanvas": true
+            },
+            "mediaOverlayOpacity": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "body": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "primaryButton": {
+          "kind": "button",
+          "fields": {
+            "size": {
+              "quickOnCanvas": true
+            },
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "textColor": {
+              "quickOnCanvas": true
+            },
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "link": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "secondaryButton": {
+          "kind": "button",
+          "fields": {
+            "size": {
+              "quickOnCanvas": true
+            },
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "textColor": {
+              "quickOnCanvas": true
+            },
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "link": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            }
+          }
+        }
+      }
+    },
+    "hero-portfolio-01": {
+      "entryFn": "heroPortfolio01OverridesEntry",
+      "order": [
+        "kicker",
+        "title",
+        "subtitle",
+        "body",
+        "primaryButton",
+        "mediaSurface",
+        "aboutTitle",
+        "aboutText",
+        "cvLink"
+      ],
+      "elements": {
+        "kicker": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "title": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "subtitle": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "body": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "primaryButton": {
+          "kind": "button",
+          "fields": {
+            "size": {
+              "quickOnCanvas": true
+            },
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "textColor": {
+              "quickOnCanvas": true
+            },
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "link": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "mediaSurface": {
+          "kind": "surface",
+          "fields": {
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            },
+            "shadow": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "mediaFit": {
+              "quickOnCanvas": true
+            },
+            "mediaOpacity": {
+              "quickOnCanvas": true
+            },
+            "mediaOverlayColor": {
+              "quickOnCanvas": true
+            },
+            "mediaOverlayOpacity": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "aboutTitle": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "aboutText": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "cvLink": {
+          "kind": "button",
+          "fields": {
+            "size": {
+              "quickOnCanvas": true
+            },
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "textColor": {
+              "quickOnCanvas": true
+            },
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "link": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            }
+          }
+        }
+      }
+    },
+    "hero-centered-02": {
+      "entryFn": "heroCentered02OverridesEntry",
+      "order": [
+        "kicker",
+        "badgeSurface",
+        "badgeText",
+        "title",
+        "subtitle",
+        "body",
+        "primaryButton",
+        "secondaryButton"
+      ],
+      "elements": {
+        "kicker": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "badgeSurface": {
+          "kind": "surface",
+          "fields": {
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            },
+            "shadow": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "badgeText": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "title": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "subtitle": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "body": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "primaryButton": {
+          "kind": "button",
+          "fields": {
+            "size": {
+              "quickOnCanvas": true
+            },
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "textColor": {
+              "quickOnCanvas": true
+            },
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "link": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "secondaryButton": {
+          "kind": "button",
+          "fields": {
+            "size": {
+              "quickOnCanvas": true
+            },
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "textColor": {
+              "quickOnCanvas": true
+            },
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "link": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            }
+          }
+        }
+      }
+    },
+    "about-team-spread-01": {
+      "entryFn": "aboutTeamSpread01OverridesEntry",
+      "order": [
+        "title",
+        "subtitle",
+        "panel",
+        "mediaSurface",
+        "body",
+        "itemSurface",
+        "itemTitle",
+        "itemText",
+        "itemMeta",
+        "itemButton",
+        "primaryButton",
+        "secondaryButton"
+      ],
+      "elements": {
+        "title": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "subtitle": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "panel": {
+          "kind": "surface",
+          "fields": {
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            },
+            "shadow": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "mediaSurface": {
+          "kind": "surface",
+          "fields": {
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            },
+            "shadow": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "mediaFit": {
+              "quickOnCanvas": true
+            },
+            "mediaOpacity": {
+              "quickOnCanvas": true
+            },
+            "mediaOverlayColor": {
+              "quickOnCanvas": true
+            },
+            "mediaOverlayOpacity": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "body": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "itemSurface": {
+          "kind": "surface",
+          "fields": {
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            },
+            "shadow": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "itemTitle": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "itemText": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "itemMeta": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "itemButton": {
+          "kind": "button",
+          "fields": {
+            "size": {
+              "quickOnCanvas": true
+            },
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "textColor": {
+              "quickOnCanvas": true
+            },
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "link": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "primaryButton": {
+          "kind": "button",
+          "fields": {
+            "size": {
+              "quickOnCanvas": true
+            },
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "textColor": {
+              "quickOnCanvas": true
+            },
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "link": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "secondaryButton": {
+          "kind": "button",
+          "fields": {
+            "size": {
+              "quickOnCanvas": true
+            },
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "textColor": {
+              "quickOnCanvas": true
+            },
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "link": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            }
+          }
+        }
+      }
+    },
+    "hero-split-image-01": {
+      "entryFn": "heroSplitImage01OverridesEntry",
+      "order": [
+        "kicker",
+        "title",
+        "subtitle",
+        "panel",
+        "mediaSurface",
+        "mediaCaption",
+        "body",
+        "primaryButton",
+        "secondaryButton",
+        "ctaMeta"
+      ],
+      "elements": {
+        "kicker": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "title": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "subtitle": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "panel": {
+          "kind": "surface",
+          "fields": {
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            },
+            "shadow": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "mediaSurface": {
+          "kind": "surface",
+          "fields": {
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            },
+            "shadow": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "mediaFit": {
+              "quickOnCanvas": true
+            },
+            "mediaOpacity": {
+              "quickOnCanvas": true
+            },
+            "mediaOverlayColor": {
+              "quickOnCanvas": true
+            },
+            "mediaOverlayOpacity": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "mediaCaption": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "body": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "primaryButton": {
+          "kind": "button",
+          "fields": {
+            "size": {
+              "quickOnCanvas": true
+            },
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "textColor": {
+              "quickOnCanvas": true
+            },
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "link": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "secondaryButton": {
+          "kind": "button",
+          "fields": {
+            "size": {
+              "quickOnCanvas": true
+            },
+            "bgColor": {
+              "quickOnCanvas": true
+            },
+            "bgOpacity": {
+              "quickOnCanvas": true
+            },
+            "textColor": {
+              "quickOnCanvas": true
+            },
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "link": {
+              "quickOnCanvas": true
+            },
+            "borderColor": {
+              "quickOnCanvas": true
+            },
+            "radius": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "ctaMeta": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        }
+      }
+    },
+    "faq-accordion-01": {
+      "entryFn": "faqAccordion01OverridesEntry",
+      "order": [
+        "title",
+        "subtitle",
+        "itemTitle",
+        "itemText",
+        "accordionIcon"
+      ],
+      "elements": {
+        "title": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "subtitle": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "itemTitle": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "itemText": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        },
+        "accordionIcon": {
+          "kind": "text",
+          "fields": {
+            "fontSizePx": {
+              "quickOnCanvas": true
+            },
+            "align": {
+              "quickOnCanvas": true
+            },
+            "paddingY": {
+              "quickOnCanvas": true
+            },
+            "paddingX": {
+              "quickOnCanvas": true
+            },
+            "color": {
+              "quickOnCanvas": true
+            },
+            "weight": {
+              "quickOnCanvas": true
+            },
+            "letterSpacing": {
+              "quickOnCanvas": true
+            },
+            "lineHeight": {
+              "quickOnCanvas": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

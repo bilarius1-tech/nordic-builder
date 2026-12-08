@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /account
+Disallow: /users
+Disallow: /__block-previews
+Disallow: /editor
+Sitemap: https://nordic-builder.ru/sitemap.xml.php

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    /* Базовые стили */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Цвета Nordic */
+    .bg-snow { background-color: #F5F5F5; }
+    .bg-white { background-color: #FFFFFF; }
+    .bg-pine { background-color: #2C5F2D; color: white; }
+    .bg-night { background-color: #1A1A1A; color: white; }
+    
+    .text-slate { color: #666666; }
+    .text-night { color: #1A1A1A; }
+    .text-white { color: white; }
+
+    /* Hero Block */
+    .hero-classic {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 5rem 1.5rem;
+    }
+
+    .hero-classic.min-80vh { min-height: 80vh; }
+    .hero-classic.min-60vh { min-height: 60vh; }
+    .hero-classic.min-100vh { min-height: 100vh; }
+
+    .hero-container {
+      max-width: 64rem;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-container.align-center {
+      text-align: center;
+      align-items: center;
+    }
+
+    .hero-container.align-left {
+      text-align: left;
+      align-items: flex-start;
+    }
+
+    .hero-container.align-right {
+      text-align: right;
+      align-items: flex-end;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      margin-bottom: 2rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 0.9;
+      margin-bottom: 2rem;
+      font-weight: 700;
+    }
+
+    .hero-divider {
+      width: 6rem;
+      height: 1px;
+      background-color: currentColor;
+      opacity: 0.3;
+      margin-bottom: 2rem;
+    }
+
+    .hero-container.align-center .hero-divider {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.25rem, 3vw, 1.5rem);
+      font-style: italic;
+      max-width: 42rem;
+      line-height: 1.6;
+      margin-bottom: 3rem;
+      opacity: 0.8;
+    }
+
+    .hero-button {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+
+    .hero-button:hover {
+      opacity: 0.9;
+    }
+
+    .btn-light {
+      background-color: white;
+      color: #1A1A1A;
+    }
+
+    .btn-dark {
+      background-color: #1A1A1A;
+      color: white;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-classic {
+        padding: 3rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero-classic bg-{{backgroundColor}} min-{{minHeight}}">
+  <div class="hero-container align-{{textAlign}}">
+    {{#if badge}}
+    <span class="hero-badge">{{badge}}</span>
+    {{/if}}
+    
+    <h1 class="hero-title">{{title}}</h1>
+    
+    {{#if showDivider}}
+    <div class="hero-divider"></div>
+    {{/if}}
+    
+    <p class="hero-subtitle">{{subtitle}}</p>
+    
+    {{#if showButton}}
+    <a href="{{buttonLink}}" class="hero-button {{#if isDark}}btn-light{{else}}btn-dark{{/if}}">
+      {{buttonText}}
+    </a>
+    {{/if}}
+  </div>
+</section>
+
+</body>
+</html>

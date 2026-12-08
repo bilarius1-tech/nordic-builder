@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "notes": "Canonical override keys for new blocks. Used by scripts/validate-blocks.mjs for warnings/errors.",
+  "canonicalKeys": [
+    "kicker",
+    "title",
+    "subtitle",
+    "body",
+    "lead",
+    "intro",
+
+    "primaryButton",
+    "secondaryButton",
+
+    "itemTitle",
+    "itemSubtitle",
+    "itemText",
+    "itemMeta",
+    "itemLink",
+    "itemButton",
+    "itemSurface",
+    "itemName",
+    "itemTag",
+
+    "mediaSurface",
+    "coverCaption",
+
+    "panel",
+    "badgeSurface",
+    "badgeText",
+
+    "navTitle",
+    "navLink",
+    "menuTitle",
+    "menuLink",
+    "footerTitle",
+    "footerText",
+    "footerLink",
+
+    "fieldLabel",
+    "fieldInput",
+    "consentText",
+    "submitButton",
+    "successTitle",
+    "successText"
+  ],
+  "legacyAliases": {
+    "ctaButton": {
+      "to": "primaryButton",
+      "reason": "Единый стандарт CTA: primaryButton/secondaryButton."
+    },
+    "ctaButton1": {
+      "to": "primaryButton",
+      "reason": "Единый стандарт CTA: primaryButton."
+    },
+    "ctaButton2": {
+      "to": "secondaryButton",
+      "reason": "Единый стандарт CTA: secondaryButton."
+    },
+    "ctaButtonText": {
+      "to": "primaryButton",
+      "reason": "Текст кнопки стилизуем через button overrides (без отдельной TEXT-сущности)."
+    },
+    "contentCard": {
+      "to": "panel",
+      "reason": "Единый семантический контейнер для контента: panel."
+    },
+    "ctaCard": {
+      "to": "panel",
+      "reason": "Отдельный CTA-контейнер обычно не нужен; если нужен контейнер — используем panel."
+    },
+    "itemCard": {
+      "to": "itemSurface",
+      "reason": "Единый контейнер элемента repeater: itemSurface (surface)."
+    },
+    "itemCta": {
+      "to": "itemButton",
+      "reason": "Единое имя кнопки внутри repeater: itemButton."
+    },
+    "submitButtonText": {
+      "to": "submitButton",
+      "reason": "Текст submit-кнопки стилизуем через button overrides (без отдельной TEXT-сущности)."
+    },
+    "badge": {
+      "to": "badgeText",
+      "reason": "badge двусмысленный (встречается как text и как surface). Разделяем на badgeSurface + badgeText."
+    }
+  },
+  "discouragedKeys": {
+    "contentCard": "Не используем 'Card' как сущность без ясной семантики. Если это контейнер — называем panel/mediaSurface/badgeSurface.",
+    "ctaCard": "Не используем 'Card' как сущность без ясной семантики. Если это контейнер — называем panel/mediaSurface/badgeSurface.",
+    "footerButton": "Footer CTA должен быть primaryButton/secondaryButton или отдельный семантический ключ + регистрация в registry."
+  }
+}

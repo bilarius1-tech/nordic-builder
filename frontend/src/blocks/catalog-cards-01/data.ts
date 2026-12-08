@@ -1,0 +1,38 @@
+export const catalogCards01Default = {
+  backgroundPreset: 'light',
+  title: 'Популярные позиции',
+  subtitle: 'Карточки каталога можно заполнять вручную или получать live из InstantCMS.',
+  showPrice: true,
+  items: [
+    {
+      id: 'catalog_1',
+      image: '/7.jpg',
+      alt: 'Модель лестницы',
+      title: 'Лестница Nordic Oak',
+      excerpt: 'Компактная модель для современных интерьеров.',
+      price: 'от 189 000 ₽',
+      badgesText: 'хит, дуб',
+      link: { kind: 'internal', href: '/catalog/nordic-oak', target: '_self' },
+    },
+    {
+      id: 'catalog_2',
+      image: '/8.jpg',
+      alt: 'Модель лестницы',
+      title: 'Лестница Steel Loft',
+      excerpt: 'Металл, дерево и минималистичный характер.',
+      price: 'от 214 000 ₽',
+      badgesText: 'лофт, металл',
+      link: { kind: 'internal', href: '/catalog/steel-loft', target: '_self' },
+    },
+    {
+      id: 'catalog_3',
+      image: '/6.jpg',
+      alt: 'Модель лестницы',
+      title: 'Лестница Soft Mono',
+      excerpt: 'Монокосоур для светлых современных пространств.',
+      price: 'от 167 000 ₽',
+      badgesText: 'mono, минимализм',
+      link: { kind: 'internal', href: '/catalog/soft-mono', target: '_self' },
+    },
+  ],
+}

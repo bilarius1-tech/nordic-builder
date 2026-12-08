@@ -1,0 +1,33 @@
+# Pilot https://nordic.vaybik.ru — compose project nordic-builder.
+# Traefik labels only. Do not publish ports. Do not edit /opt/proxy.
+services:
+  app:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+    image: nordic-builder:latest
+    container_name: nordic-builder
+    restart: unless-stopped
+    mem_limit: 256m
+    volumes:
+      - nb-server-data:/var/www/html/server-data
+      - nb-admin-data:/var/www/html/admin-data
+    networks: [proxy]
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=proxy
+      - traefik.http.services.nordic-builder.loadbalancer.server.port=80
+      - traefik.http.routers.nordic-builder.rule=Host(`nordic.vaybik.ru`)
+      - traefik.http.routers.nordic-builder.entrypoints=websecure
+      - traefik.http.routers.nordic-builder.tls.certresolver=le
+      - traefik.http.routers.nordic-builder-http.rule=Host(`nordic.vaybik.ru`)
+      - traefik.http.routers.nordic-builder-http.entrypoints=web
+      - traefik.http.routers.nordic-builder-http.middlewares=to-https@docker
+      - traefik.http.routers.nordic-builder-http.service=nordic-builder
+      - vaybik.managed=true
+volumes:
+  nb-server-data:
+  nb-admin-data:
+networks:
+  proxy:
+    external: true

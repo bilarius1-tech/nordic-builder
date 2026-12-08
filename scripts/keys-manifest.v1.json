@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "notes": "Source of truth for key-level contracts used by tooling (schema tabs/sections, reserved schema keys, canonical override keys). Edit this file to change the contract; regenerate docs via: npm run gen:keys-manifest-docs.",
+  "schema": {
+    "allowedTabs": ["content", "layout"],
+    "allowedSections": ["background", "content", "media", "links", "other"],
+    "reservedTopLevelKeys": ["id", "type", "style", "className"]
+  },
+  "overrides": {
+    "canonicalOverrideKeysConfigPath": "scripts/canonical-override-keys.json"
+  },
+  "checklists": {
+    "newBlockChecklistStatusPath": "docs/checklists/NEW_BLOCK_CHECKLIST_STATUS.json"
+  },
+  "docs": {
+    "generatedDocPath": "docs/specs/KEYS_MANIFEST_V1.md"
+  }
+}

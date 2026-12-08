@@ -1,0 +1,12 @@
+{
+  "id": "hero-classic",
+  "name": "Обложка Классическая",
+  "category": "hero",
+  "version": "1.0.0",
+  "premium": false,
+  "description": "Классическая обложка с заголовком, подзаголовком и кнопкой в центре",
+  "tags": ["герой", "обложка", "классика", "центр"],
+  "author": "Nordic Builder",
+  "created": "2026-01-11",
+  "preview": "preview.png"
+}

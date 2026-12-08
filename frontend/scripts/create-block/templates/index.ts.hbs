@@ -1,0 +1,21 @@
+import type { BlockDefinition } from '@/types'
+import { {{schemaConst}} } from './schema'
+import { {{defaultConst}} } from './data'
+import { {{ExportName}}Editor } from './Editor'
+
+export const {{ExportName}}: BlockDefinition = {
+	id: '{{blockId}}',
+	name: '{{blockName}}',
+	category: '{{category}}',
+	description: '{{description}}',
+	icon: '{{icon}}',
+	qualityGate: 'new',
+	preview: '/screenshots/{{blockId}}.svg',
+	tags: [{{#each tags}}'{{this}}'{{#unless @last}}, {{/unless}}{{/each}}],
+	schema: {{schemaConst}},
+	getDefaultData: () => {{defaultConst}},
+	Editor: {{ExportName}}Editor,
+}
+
+export default {{ExportName}}
+

@@ -1,0 +1,100 @@
+{{#if hasIcon}}
+          {/* Иконка */}
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4" style={{ backgroundColor: iconColor + '20' }}>
+            <i 
+              className={`${icon} ${iconStyle} text-3xl`}
+              style={{ color: iconColor }}
+            />
+          </div>
+{{/if}}
+
+{{#if hasTitle}}
+          {/* Заголовок */}
+          <h1 
+            className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight"
+            style={{
+              fontFamily: globalDesign?.typography?.headingFont || 'Inter',
+              color: textColor
+            }}
+            contentEditable
+            suppressContentEditableWarning
+            onBlur={(e) => onChange('title', e.currentTarget.textContent)}
+          >
+            {title}
+          </h1>
+{{/if}}
+
+{{#if hasSubtitle}}
+          {/* Подзаголовок */}
+          <h3 
+            className="text-xl md:text-2xl font-medium"
+            style={{
+              fontFamily: globalDesign?.typography?.subheadingFont || 'Inter',
+              color: textColor,
+              opacity: 0.8
+            }}
+            contentEditable
+            suppressContentEditableWarning
+            onBlur={(e) => onChange('subtitle', e.currentTarget.textContent)}
+          >
+            {subtitle}
+          </h3>
+{{/if}}
+
+{{#if hasDescription}}
+          {/* Описание */}
+          <p 
+            className="text-lg md:text-xl leading-relaxed"
+            style={{
+              color: textColor,
+              opacity: 0.9
+            }}
+            contentEditable
+            suppressContentEditableWarning
+            onBlur={(e) => onChange('description', e.currentTarget.textContent)}
+          >
+            {description}
+          </p>
+{{/if}}
+
+{{#if hasButton}}
+          {/* Кнопка */}
+          {showButton && (
+            <div className="{{#if layoutCentered}}flex justify-center{{/if}}">
+              <button
+                style={{
+                  backgroundColor: globalDesign?.buttons?.primaryColor || '#3b82f6',
+                  color: globalDesign?.buttons?.textColor || '#ffffff',
+                  fontFamily: globalDesign?.buttons?.textFont || 'Inter',
+                  borderRadius: globalDesign?.buttons?.borderRadius === 'full' ? '9999px' : 
+                               globalDesign?.buttons?.borderRadius === 'large' ? '12px' : 
+                               globalDesign?.buttons?.borderRadius === 'small' ? '4px' : '8px',
+                }}
+                className={`inline-flex items-center gap-2 ${buttonSizeClasses[buttonSize] || buttonSizeClasses.medium} font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg`}
+                onClick={() => {
+                  if (buttonLink && buttonLink !== '#') {
+                    if (buttonLinkType === 'external') {
+                      window.open(buttonLink, '_blank')
+                    } else {
+                      window.location.href = buttonLink
+                    }
+                  }
+                }}
+              >
+                {buttonIcon && buttonIconPosition === 'left' && (
+                  <i className={buttonIcon} />
+                )}
+                <span 
+                  contentEditable
+                  suppressContentEditableWarning
+                  onBlur={(e) => onChange('buttonText', e.currentTarget.textContent)}
+                >
+                  {buttonText}
+                </span>
+                {buttonIcon && buttonIconPosition === 'right' && (
+                  <i className={buttonIcon} />
+                )}
+              </button>
+            </div>
+          )}
+{{/if}}

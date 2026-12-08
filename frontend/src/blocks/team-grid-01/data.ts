@@ -1,0 +1,35 @@
+export const teamGrid01Default = {
+  backgroundPreset: 'light',
+  title: 'Команда проекта',
+  subtitle: 'Подтягивайте сотрудников InstantCMS live или используйте ручной список участников.',
+  showBios: true,
+  team: [
+    {
+      id: 'team_1',
+      photoSrc: '/fotos/our-team-01.jpg',
+      photoAlt: 'Руководитель проекта',
+      name: 'Алексей Никитин',
+      role: 'Руководитель проектов',
+      bio: 'Координирует работу команды и отвечает за результат проекта.',
+      profileLink: { kind: 'internal', href: '/team/alexey', target: '_self' },
+    },
+    {
+      id: 'team_2',
+      photoSrc: '/fotos/our-team-02.jpg',
+      photoAlt: 'Дизайнер',
+      name: 'Екатерина Смирнова',
+      role: 'Дизайн и комплектация',
+      bio: 'Ведет визуальную часть и помогает согласовать стилистику продукта.',
+      profileLink: { kind: 'internal', href: '/team/ekaterina', target: '_self' },
+    },
+    {
+      id: 'team_3',
+      photoSrc: '/fotos/our-team-03.jpg',
+      photoAlt: 'Технический специалист',
+      name: 'Илья Кузнецов',
+      role: 'Технический специалист',
+      bio: 'Отвечает за внедрение, сборки и интеграционный слой.',
+      profileLink: { kind: 'internal', href: '/team/ilya', target: '_self' },
+    },
+  ],
+}

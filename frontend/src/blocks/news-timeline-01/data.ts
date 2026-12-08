@@ -1,0 +1,42 @@
+export const newsTimeline01Default = {
+  backgroundPreset: 'light',
+  title: 'Лента событий',
+  subtitle: 'Хронологический news-блок для новостей компании, релизов и обновлений.',
+  showCategory: true,
+  showDate: true,
+  showExcerpt: true,
+  items: [
+    {
+      id: 'news_timeline_1',
+      title: 'Появился нативный компонент Instant Builder',
+      excerpt: 'Базовый пакет для InstantCMS уже умеет registry, query, categories и template layouts.',
+      category: 'Релиз',
+      publishedAt: '2026-03-09',
+      link: { kind: 'internal', href: '/blog/native-component', target: '_self' },
+    },
+    {
+      id: 'news_timeline_2',
+      title: 'Backend получил экран статусов и ошибок',
+      excerpt: 'Появилась human-friendly таблица состояния API и проблем по каждому content type.',
+      category: 'Backend',
+      publishedAt: '2026-03-07',
+      link: { kind: 'internal', href: '/blog/backend-status', target: '_self' },
+    },
+    {
+      id: 'news_timeline_3',
+      title: 'Builder templates стали CMS-схемами',
+      excerpt: 'Теперь template_slot может рендерить уже сохранённую схему слотов и компонентов.',
+      category: 'Schema',
+      publishedAt: '2026-03-05',
+      link: { kind: 'internal', href: '/blog/schema-runtime', target: '_self' },
+    },
+    {
+      id: 'news_timeline_4',
+      title: 'Начали переход на composable blocks',
+      excerpt: 'Новый слой даёт более универсальный runtime и основу для расширяемых пресетов.',
+      category: 'Архитектура',
+      publishedAt: '2026-03-03',
+      link: { kind: 'internal', href: '/blog/composable-blocks', target: '_self' },
+    },
+  ],
+}

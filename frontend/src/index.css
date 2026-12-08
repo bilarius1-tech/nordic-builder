@@ -1,0 +1,1432 @@
+/* Hover.css animations */
+@import 'hover.css/css/hover.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS-переменные для глобального дизайна */
+:root {
+  --heading-font: 'Oswald', sans-serif;
+  --subheading-font: 'Roboto', sans-serif;
+  --heading-weight: 700;
+  --subheading-weight: 400;
+  --heading-line-height: 1.15;
+  --text-line-height: 1.6;
+  --button-radius: 8px;
+  --button-color: #2C5F2D;
+  --button-hover-color: #1f4420;
+  --button-text-color: #FFFFFF;
+  --button-text-font: 'Roboto', sans-serif;
+  --section-padding: 5rem;
+  --block-gap: 2rem;
+  --animation-speed: 0.3s;
+  --heading-scale: 1;
+  --subheading-scale: 1;
+  --mobile-heading-scale: 0.8;
+  --mobile-subheading-scale: 0.9;
+  --button-scale: 1;
+  --button-size-scale: 1;
+  --mobile-button-scale: 0.95;
+    /* CTA button constructor defaults (px)
+      Active vars are used by .nb-cta; tier vars are selected by Global Design. */
+    --nb-cta-padding-x: 24px;
+    --nb-cta-padding-y: 12px;
+    --nb-cta-font-size: 16px;
+    --nb-cta-padding-x-sm: 16px;
+    --nb-cta-padding-y-sm: 8px;
+    --nb-cta-font-size-sm: 14px;
+    --nb-cta-padding-x-md: 24px;
+    --nb-cta-padding-y-md: 12px;
+    --nb-cta-font-size-md: 16px;
+    --nb-cta-padding-x-lg: 32px;
+    --nb-cta-padding-y-lg: 16px;
+    --nb-cta-font-size-lg: 18px;
+  --button-glint-color: #FFFFFF;
+  --button-glint-duration: 900ms;
+  --card-scale: 1;
+  --mobile-card-scale: 0.95;
+  --surface-radius: 16px;
+  --media-radius: 16px;
+
+  /* Cards/Highlights/Photos: color & opacity */
+  --card-color: #FFFFFF;
+  --card-opacity: 1;
+  --card-color-rgba: rgba(255, 255, 255, 1);
+
+  /* Cards/Highlights/Photos: border & shadow controls */
+  --nb-border-width: 1px;
+  --nb-border-color: var(--color-border, #E2E8F0);
+  /* 0..2 (0 = none, 1 = default, 2 = stronger) */
+  --nb-shadow-scale: 1;
+  --nb-shadow-alpha: 1;
+  --nb-shadow-color: rgba(15, 23, 42, 1);
+
+  /* UI font for editor overlays/popovers (must NOT depend on site typography tokens) */
+  --nb-editor-ui-font: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+
+  /* Token aliases (used by some modern blocks and by /help).
+     Defaults are driven by Global Design CSS vars (designTokens.ts). */
+  --background: var(--color-background, transparent);
+  --foreground: var(--color-text, currentColor);
+  --card: var(--color-surface, var(--card-color-rgba, rgba(255, 255, 255, 1)));
+  --border: var(--color-border, var(--nb-border-color, rgba(226, 232, 240, 1)));
+  --muted: color-mix(in srgb, var(--foreground) 6%, transparent);
+  --muted-foreground: color-mix(in srgb, var(--foreground) 65%, transparent);
+}
+
+/* Help Center: force a readable dark theme without introducing new hardcoded colors.
+   We invert Global Design background/text tokens and derive surfaces via color-mix. */
+.nb-help {
+  --background: var(--color-text, #0B1220);
+  --foreground: var(--color-background, #FFFFFF);
+  --card: color-mix(in srgb, var(--background) 86%, var(--foreground));
+  --border: color-mix(in srgb, var(--foreground) 14%, transparent);
+  --muted: color-mix(in srgb, var(--foreground) 7%, transparent);
+  --muted-foreground: color-mix(in srgb, var(--foreground) 72%, transparent);
+}
+
+/* Реальная мобильная адаптация (на сайте) */
+@media (max-width: 640px) {
+  :root {
+    --heading-scale: var(--mobile-heading-scale, 0.8);
+    --subheading-scale: var(--mobile-subheading-scale, 0.9);
+    --button-scale: var(--mobile-button-scale, 0.95);
+    --card-scale: var(--mobile-card-scale, 0.95);
+  }
+}
+
+/* Мобильный режим в редакторе (когда viewport десктопный) */
+[data-view-mode="mobile"] {
+  --heading-scale: var(--mobile-heading-scale, 0.8);
+  --subheading-scale: var(--mobile-subheading-scale, 0.9);
+  --button-scale: var(--mobile-button-scale, 0.95);
+  --card-scale: var(--mobile-card-scale, 0.95);
+}
+
+/* Скандинавский стиль - базовые настройки */
+@layer base {
+  body {
+    @apply bg-snow text-night antialiased;
+    font-family: var(--font-base, var(--subheading-font));
+    font-weight: var(--subheading-weight, 400);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading, var(--heading-font));
+    font-weight: var(--heading-weight, 700);
+  }
+
+  h1 {
+    @apply text-5xl leading-tight;
+  }
+
+  h2 {
+    @apply text-4xl leading-snug;
+  }
+
+  h3 {
+    @apply text-2xl leading-normal;
+  }
+}
+
+@layer components {
+  /* Публичный рендер/экспорт: фон страницы задаётся глобальным дизайном.
+     В редакторе основной фон задаётся в Canvas и не зависит от этого. */
+  .nb-page {
+    background: var(--nb-site-bg, transparent);
+    min-height: 100vh;
+  }
+
+  /* Help Center: doc-like typography without extra dependencies */
+  .nb-help-article {
+    color: var(--muted-foreground);
+    line-height: 1.75;
+    font-size: 0.95rem;
+  }
+
+  .nb-help-article > * + * {
+    margin-top: 1rem;
+  }
+
+  .nb-help-article h2 {
+    color: var(--foreground);
+    font-family: var(--font-heading, var(--heading-font));
+    font-weight: var(--heading-weight, 700);
+    font-size: 1.25rem;
+    line-height: 1.35;
+    margin-top: 1.75rem;
+    scroll-margin-top: 96px;
+  }
+
+  .nb-help-article h3 {
+    color: var(--foreground);
+    font-weight: 700;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    margin-top: 1.25rem;
+    scroll-margin-top: 96px;
+  }
+
+  .nb-help-article ul {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+
+  .nb-help-article li + li {
+    margin-top: 0.25rem;
+  }
+
+  .nb-help-article code {
+    background: color-mix(in srgb, var(--muted) 70%, transparent);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    padding: 0.1rem 0.35rem;
+    font-size: 0.875em;
+    color: var(--foreground);
+  }
+
+  .nb-help-article pre {
+    background: color-mix(in srgb, var(--muted) 70%, transparent);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 0.9rem 1rem;
+    overflow: auto;
+  }
+
+  .nb-help-article pre code {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: var(--foreground);
+    font-size: 0.9em;
+  }
+
+  /* Editor canvas: keep text selection readable.
+     Some third-party editors temporarily set selection background to transparent,
+     which can make selected text appear "white" on the canvas. */
+  main[data-view-mode] *::selection {
+    background-color: Highlight !important;
+    color: HighlightText !important;
+  }
+
+  main[data-view-mode] *::-moz-selection {
+    background-color: Highlight !important;
+    color: HighlightText !important;
+  }
+
+  .nb-sidebar-label {
+    @apply block text-[10px] font-medium text-slate mb-0.5;
+  }
+
+  .nb-sidebar-help {
+    @apply mt-1 text-[10px] text-gray-500;
+  }
+
+  .nb-sidebar-control {
+    @apply w-full px-2.5 py-1.5 border border-light-gray rounded-md bg-white text-[10px] text-night transition focus:outline-none focus:ring-2 focus:ring-pine/30 focus:border-pine/40;
+  }
+
+  .nb-sidebar-control:disabled {
+    @apply bg-gray-100 text-gray-500 cursor-not-allowed;
+  }
+
+  .nb-sidebar-control--readonly {
+    @apply bg-gray-100 text-gray-700;
+  }
+
+  /* On-canvas overrides popover: denser controls without affecting the main sidebar UI. */
+  .nb-overrides-popover .nb-sidebar-label {
+    @apply text-[10px] mb-0.5;
+  }
+
+  .nb-overrides-popover .nb-sidebar-help {
+    @apply mt-0.5;
+  }
+
+  .nb-overrides-popover .nb-sidebar-control {
+    @apply px-2 py-1.5 text-[10px];
+  }
+
+  .nb-overrides-popover .nb-sidebar-color {
+    @apply w-10 h-8;
+  }
+
+  .nb-overrides-popover .nb-sidebar-btn {
+    @apply h-8 px-2 text-[10px];
+  }
+
+  .nb-overrides-popover .nb-sidebar-icon-btn {
+    @apply h-8 w-8;
+  }
+
+  .nb-sidebar-color {
+    @apply w-10 h-8 border border-light-gray rounded-md cursor-pointer bg-white;
+  }
+
+  .nb-sidebar-color:disabled {
+    @apply opacity-60 cursor-not-allowed;
+  }
+
+  .nb-sidebar-btn {
+    @apply h-8 px-2.5 inline-flex items-center justify-center rounded-md border border-light-gray bg-white text-[10px] text-slate hover:text-night hover:bg-light-gray/40 transition;
+  }
+
+  .nb-sidebar-btn:disabled {
+    @apply bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed;
+  }
+
+  .nb-sidebar-btn--sm {
+    @apply h-7 text-[10px];
+  }
+
+  .nb-sidebar-icon-btn {
+    @apply h-8 w-8 inline-flex items-center justify-center rounded-md border border-light-gray bg-white text-slate hover:text-night hover:bg-light-gray/40 transition;
+  }
+
+  .nb-sidebar-icon-btn:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .nb-sidebar-group {
+    @apply rounded-lg border border-light-gray bg-white;
+  }
+
+  .nb-sidebar-group-summary {
+    @apply flex items-center justify-between px-2.5 py-2 cursor-pointer select-none;
+  }
+
+  /* Canonical token-first typography roles.
+     Blocks should reference roles (H0/H1/...), not store px values. */
+  :root,
+  [data-nb-canvas-root],
+  [data-preview-frame] {
+    --typo-h0-size-current: var(--typo-h0-size, 3.125rem);
+    --typo-h1-size-current: var(--typo-h1-size, 3rem);
+    --typo-h2-size-current: var(--typo-h2-size, 1.125rem);
+    --typo-h3-size-current: var(--typo-h3-size, 1rem);
+    --typo-h4-size-current: var(--typo-h4-size, 1rem);
+    --typo-body-size-current: var(--typo-body-size, 1rem);
+    --typo-caption-size-current: var(--typo-caption-size, 0.875rem);
+  }
+
+  @media (max-width: 640px) {
+    :root,
+    [data-nb-canvas-root],
+    [data-preview-frame] {
+      --typo-h0-size-current: var(--typo-h0-size-mobile, var(--typo-h0-size, 3.125rem));
+      --typo-h1-size-current: var(--typo-h1-size-mobile, var(--typo-h1-size, 3rem));
+      --typo-h2-size-current: var(--typo-h2-size-mobile, var(--typo-h2-size, 1.125rem));
+      --typo-h3-size-current: var(--typo-h3-size-mobile, var(--typo-h3-size, 1rem));
+      --typo-h4-size-current: var(--typo-h4-size-mobile, var(--typo-h4-size, 1rem));
+      --typo-body-size-current: var(--typo-body-size-mobile, var(--typo-body-size, 1rem));
+      --typo-caption-size-current: var(--typo-caption-size-mobile, var(--typo-caption-size, 0.875rem));
+    }
+  }
+
+  .nb-h0 {
+    font-family: var(--font-heading, var(--heading-font));
+    font-weight: var(--heading-weight, 700);
+    font-size: calc(var(--nb-font-size, var(--typo-h0-size-current, var(--typo-h0-size, 3.125rem))) * var(--heading-scale, 1));
+    line-height: var(--nb-line-height, var(--heading-line-height, 1.15));
+  }
+
+  .nb-h1 {
+    font-family: var(--font-heading, var(--heading-font));
+    font-weight: var(--heading-weight, 700);
+    font-size: calc(var(--nb-font-size, var(--typo-h1-size-current, var(--typo-h1-size, 3rem))) * var(--heading-scale, 1));
+    line-height: var(--nb-line-height, var(--heading-line-height, 1.15));
+  }
+
+  .nb-h2 {
+    font-family: var(--font-base, var(--subheading-font));
+    font-weight: var(--subheading-weight, 400);
+    font-size: calc(var(--nb-font-size, var(--typo-h2-size-current, var(--typo-h2-size, 1.125rem))) * var(--subheading-scale, 1));
+    line-height: var(--nb-line-height, var(--text-line-height, 1.6));
+  }
+
+  .nb-h3 {
+    font-family: var(--font-base, var(--subheading-font));
+    font-weight: var(--subheading-weight, 400);
+    font-size: calc(var(--nb-font-size, var(--typo-h3-size-current, var(--typo-h3-size, 1rem))) * var(--subheading-scale, 1));
+    line-height: var(--nb-line-height, var(--text-line-height, 1.6));
+  }
+
+  .nb-h4 {
+    font-family: var(--font-base, var(--subheading-font));
+    font-weight: var(--subheading-weight, 400);
+    font-size: calc(var(--nb-font-size, var(--typo-h4-size-current, var(--typo-h4-size, 1rem))) * var(--subheading-scale, 1));
+    line-height: var(--nb-line-height, var(--text-line-height, 1.6));
+  }
+
+  .nb-body {
+    font-family: var(--font-base, var(--subheading-font));
+    font-weight: var(--subheading-weight, 400);
+    font-size: calc(var(--nb-font-size, var(--typo-body-size-current, var(--typo-body-size, 1rem))) * var(--subheading-scale, 1));
+    line-height: var(--nb-line-height, var(--text-line-height, 1.6));
+  }
+
+  .nb-caption {
+    font-family: var(--font-base, var(--subheading-font));
+    font-weight: var(--subheading-weight, 400);
+    font-size: calc(var(--nb-font-size, var(--typo-caption-size-current, var(--typo-caption-size, 0.875rem))) * var(--subheading-scale, 1));
+    line-height: var(--nb-line-height, var(--text-line-height, 1.6));
+  }
+
+  /* Рендер ручных переносов (Enter) + защита от длинных слов/URL */
+  .nb-h0,
+  .nb-h1,
+  .nb-h2,
+  .nb-h3,
+  .nb-h4,
+  .nb-body,
+  .nb-caption {
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .nb-richtext,
+  .nb-richtext p,
+  .nb-richtext li,
+  .nb-richtext a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* Typing effect (export/public render). Disabled during inline editing. */
+  .nb-typing {
+    display: inline-block;
+    position: relative;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 2px solid currentColor;
+    clip-path: inset(0 100% 0 0);
+    animation:
+      nb-typing var(--nb-typing-duration, 2.4s) steps(var(--nb-typing-steps, 28), end) forwards,
+      nb-caret 0.8s step-end infinite;
+    max-width: 100%;
+  }
+
+  .nb-typing[contenteditable='true'] {
+    animation: none;
+    border-right: none;
+    clip-path: none;
+    white-space: pre-line;
+    overflow: visible;
+  }
+
+
+@keyframes nb-typing {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@layer utilities {
+  .bg-background {
+    background-color: var(--background);
+  }
+
+  .text-foreground {
+    color: var(--foreground);
+  }
+
+  .bg-card {
+    background-color: var(--card);
+  }
+
+  .border-border {
+    border-color: var(--border);
+  }
+
+  .bg-muted {
+    background-color: var(--muted);
+  }
+
+  .text-muted-foreground {
+    color: var(--muted-foreground);
+  }
+}
+
+@keyframes nb-caret {
+  50% {
+    border-color: transparent;
+  }
+}
+  /* Унифицированная "сильная" жирность для мелких заголовков (карточки, элементы, summary).
+     Не задаёт цвет — он идёт от блока/контейнера. */
+  .nb-strong {
+    font-weight: var(--heading-weight, 700);
+  }
+
+  /* CTA-кнопка внутри блоков: масштабируется на мобилке */
+  .nb-cta {
+    font-size: calc(var(--nb-cta-font-size, 16px) * var(--button-scale, 1));
+    padding: calc(var(--nb-cta-padding-y, 12px) * var(--button-scale, 1))
+      calc(var(--nb-cta-padding-x, 24px) * var(--button-scale, 1));
+  }
+
+  /* Карточки/хайлайты внутри блоков: масштабируется на мобилке */
+  .nb-card {
+    padding: calc(1rem * var(--card-scale, 1));
+    border-radius: var(--surface-radius, 16px) !important;
+  }
+
+  /* Поверхности (карточки/хайлайты) без навязывания padding */
+  .nb-surface {
+    border-radius: var(--surface-radius, 16px) !important;
+  }
+
+  /* Фото/медиа (обёртка или само <img>): глобальное скругление */
+  .nb-media {
+    border-radius: var(--media-radius, var(--surface-radius, 16px)) !important;
+    overflow: hidden;
+  }
+
+  .nb-media img,
+  .nb-media video {
+    border-radius: inherit !important;
+  }
+
+  /* Плашки/чипы (теги, факты, бейджи): используем card-scale как общий масштаб UI-элементов */
+  .nb-chip {
+    font-size: calc(0.75rem * var(--card-scale, 1));
+    padding: calc(0.5rem * var(--card-scale, 1)) calc(1rem * var(--card-scale, 1));
+    border-radius: var(--radius-full, 9999px) !important;
+    color: var(--color-text, currentColor);
+  }
+
+  /* Лёгкие transitions для поверхностей/плашек (включается Global Design → Effects) */
+  [data-nb-surface-motion="1"] .nb-card,
+  [data-nb-surface-motion="1"] .nb-surface,
+  [data-nb-surface-motion="1"] .nb-media,
+  [data-nb-surface-motion="1"] .nb-chip {
+    transition:
+      background-color var(--animation-speed) ease,
+      border-color var(--animation-speed) ease,
+      box-shadow var(--animation-speed) ease,
+      border-radius var(--animation-speed) ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-nb-surface-motion="1"] .nb-card,
+    [data-nb-surface-motion="1"] .nb-surface,
+    [data-nb-surface-motion="1"] .nb-media,
+    [data-nb-surface-motion="1"] .nb-chip {
+      transition: none !important;
+    }
+  }
+
+  /* Minimal rich text styling for sanitized HTML output */
+  .nb-richtext h1,
+  .nb-richtext h2,
+  .nb-richtext h3,
+  .nb-richtext h4,
+  .nb-richtext h5,
+  .nb-richtext h6 {
+    /* Important: in NB richText, heading tags are semantic (SEO/structure),
+       while visual styling comes from roles (Style Slots) + overrides.
+       Browser default heading sizes/margins would otherwise override popover sizing. */
+    font-size: inherit;
+    font-family: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    margin: 0;
+  }
+
+  .nb-richtext p {
+    margin: 0 0 0.9em 0;
+  }
+
+  .nb-richtext p:last-child {
+    margin-bottom: 0;
+  }
+
+  .nb-richtext ul,
+  .nb-richtext ol {
+    margin: 0.75em 0 0.9em 1.25em;
+    padding-left: 1.25em;
+  }
+
+  .nb-richtext ul {
+    list-style: disc;
+    list-style-position: outside;
+  }
+
+  .nb-richtext ol {
+    list-style: decimal;
+    list-style-position: outside;
+  }
+
+  .nb-richtext li {
+    margin: 0.25em 0;
+  }
+
+  .nb-richtext a {
+    color: var(--button-color);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Глобальные кнопки с размерами */
+  .global-button {
+    font-weight: 500;
+    transition: background-color var(--animation-speed) ease, color var(--animation-speed) ease, transform var(--animation-speed) ease;
+    border-radius: var(--button-radius);
+    background-color: var(--button-color);
+    color: var(--button-text-color);
+    font-family: var(--button-text-font, var(--font-base, var(--subheading-font)));
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    will-change: transform;
+  }
+
+  /* Круглая кнопка (FAB) на базе global-button: цвет/радиус/анимации берём из дизайн-системы */
+  .global-button.global-button--fab {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 calc(10px * var(--nb-shadow-scale, 1))
+      calc(25px * var(--nb-shadow-scale, 1))
+      rgba(15, 23, 42, calc(0.12 * var(--nb-shadow-alpha, 1)));
+  }
+
+  .global-button.global-button--fab:active {
+    transform: scale(0.96);
+  }
+
+  /* Ограниченный secondary-вариант: обводка + прозрачный фон.
+     Нужен для блоков с 2 действиями, но без «хаоса» в настройках. */
+  .global-button.global-button--secondary {
+    background-color: transparent;
+    color: var(--button-color);
+    border: 1px solid color-mix(in srgb, var(--button-color) 60%, transparent);
+  }
+
+  /* В базовом слое есть глобальные стили для span/div.
+     Для кнопок важно, чтобы контент наследовал цвет/шрифт от самой кнопки. */
+  .global-button :where(span, div, p, i, svg) {
+    color: inherit;
+    font-family: inherit;
+    font-weight: inherit;
+  }
+
+  .global-button:not(.global-button--secondary):hover {
+    background-color: var(--button-hover-color);
+  }
+
+  .global-button.global-button--secondary:hover {
+    background-color: color-mix(in srgb, var(--button-color) 14%, transparent);
+  }
+
+  /* ===== Token-first поля ввода (inputs/select/textarea) =====
+     Используются в публичных блоках/экспорте и завязаны на переменные Global Design.
+     Важно: не привязываемся к Tailwind-цветам, только к токенам/vars. */
+  .nb-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.75rem 1rem;
+    border-radius: var(--surface-radius, 16px);
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--color-border, #E2E8F0);
+    background-color: var(--color-background, #FFFFFF);
+    color: var(--color-text, #0B1220);
+    font-family: var(--font-base, var(--subheading-font));
+    font-weight: var(--subheading-weight, 400);
+    font-size: calc(var(--typo-body-size, 1rem) * var(--subheading-scale, 1));
+    line-height: var(--text-line-height, 1.6);
+    outline: none;
+    transition:
+      background-color var(--animation-speed, 0.3s) ease,
+      color var(--animation-speed, 0.3s) ease,
+      border-color var(--animation-speed, 0.3s) ease,
+      box-shadow var(--animation-speed, 0.3s) ease;
+  }
+
+  .nb-input::placeholder {
+    color: var(--color-text-muted, rgba(15, 23, 42, 0.65));
+    opacity: 0.9;
+  }
+
+  .nb-input:focus,
+  .nb-input:focus-visible {
+    border-color: color-mix(in srgb, var(--button-color, #2C5F2D) 55%, var(--color-border, #E2E8F0));
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--button-color, #2C5F2D) 18%, transparent);
+  }
+
+  .nb-input:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  textarea.nb-input {
+    resize: vertical;
+    min-height: 96px;
+  }
+
+  .nb-checkbox {
+    accent-color: var(--button-color, #2C5F2D);
+  }
+
+  /* ===== Глобальная hover-анимация для кнопок (контролируемый набор) ===== */
+  [data-button-animation="hvr-grow"] .global-button:hover {
+    transform: scale(1.05);
+  }
+
+  [data-button-animation="hvr-shrink"] .global-button:hover {
+    transform: scale(0.97);
+  }
+
+  @keyframes nb-btn-pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+
+  [data-button-animation="hvr-pulse"] .global-button:hover,
+  [data-button-animation="hvr-pulse-grow"] .global-button:hover {
+    animation: nb-btn-pulse calc(var(--animation-speed, 0.3s) * 2) ease-in-out infinite;
+  }
+
+  [data-button-animation="hvr-bounce-in"] .global-button:hover {
+    transform: scale(1.05);
+    transition-timing-function: cubic-bezier(.34, 1.56, .64, 1);
+  }
+
+  [data-button-animation="hvr-float"] .global-button:hover {
+    transform: translateY(-6px);
+  }
+
+  [data-button-animation="hvr-sink"] .global-button:hover {
+    transform: translateY(6px);
+  }
+
+  @keyframes nb-btn-bob {
+    0% { transform: translateY(-4px); }
+    50% { transform: translateY(-7px); }
+    100% { transform: translateY(-4px); }
+  }
+
+  [data-button-animation="hvr-bob"] .global-button:hover {
+    animation: nb-btn-bob calc(var(--animation-speed, 0.3s) * 2) ease-in-out infinite;
+  }
+
+  @keyframes nb-btn-wobble-horizontal {
+    0% { transform: translateX(0); }
+    15% { transform: translateX(-6px); }
+    30% { transform: translateX(5px); }
+    45% { transform: translateX(-4px); }
+    60% { transform: translateX(3px); }
+    75% { transform: translateX(-2px); }
+    100% { transform: translateX(0); }
+  }
+
+  [data-button-animation="hvr-wobble-horizontal"] .global-button:hover {
+    animation: nb-btn-wobble-horizontal calc(var(--animation-speed, 0.3s) * 3) ease-in-out 1;
+  }
+
+  /* ===== Calm glint / shimmer effect ===== */
+  @keyframes nb-btn-glint {
+    0% {
+      opacity: 0;
+      transform: translateX(-140%) skewX(-20deg);
+    }
+    10% {
+      opacity: 0.85;
+    }
+    90% {
+      opacity: 0.85;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(140%) skewX(-20deg);
+    }
+  }
+
+  [data-button-animation="nb-glint"] .global-button:not(.global-button--secondary) {
+    position: relative;
+    overflow: hidden;
+  }
+
+  [data-button-animation="nb-glint"] .global-button:not(.global-button--secondary)::after {
+    content: '';
+    position: absolute;
+    inset: -40% -60%;
+    pointer-events: none;
+    background: linear-gradient(
+      120deg,
+      transparent 0%,
+      color-mix(in srgb, var(--button-glint-color, #FFFFFF) 30%, transparent) 45%,
+      color-mix(in srgb, var(--button-glint-color, #FFFFFF) 45%, transparent) 50%,
+      color-mix(in srgb, var(--button-glint-color, #FFFFFF) 30%, transparent) 55%,
+      transparent 100%
+    );
+    opacity: 0;
+    transform: translateX(-140%) skewX(-20deg);
+    animation: nb-btn-glint var(--button-glint-duration, 900ms) ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-button-animation="nb-glint"] .global-button:not(.global-button--secondary)::after {
+      animation: none !important;
+      opacity: 0 !important;
+    }
+  }
+
+  /* Размеры кнопок */
+  .button-small {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  .button-medium {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+  }
+
+  .button-large {
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+  }
+
+  /* Кнопки в скандинавском стиле (legacy) */
+  .btn {
+    font-size: calc(1rem * var(--button-scale, 1) * var(--button-size-scale, 1));
+    padding: calc(0.75rem * var(--button-scale, 1) * var(--button-size-scale, 1))
+      calc(1.5rem * var(--button-scale, 1) * var(--button-size-scale, 1));
+    font-weight: 500;
+    transition: background-color var(--animation-speed) ease, color var(--animation-speed) ease, transform var(--animation-speed) ease;
+    border-radius: var(--button-radius);
+    background-color: var(--button-color);
+    color: var(--button-text-color);
+    font-family: var(--button-text-font, var(--font-base, var(--subheading-font)));
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+  }
+
+  .btn-primary {
+    background-color: var(--button-color);
+    color: var(--button-text-color);
+    box-shadow: 0 calc(10px * var(--nb-shadow-scale, 1)) calc(25px * var(--nb-shadow-scale, 1)) rgba(15, 23, 42, calc(0.12 * var(--nb-shadow-alpha, 1)));
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--button-color);
+    border: 1px solid color-mix(in srgb, var(--button-color) 60%, transparent);
+    box-shadow: 0 calc(10px * var(--nb-shadow-scale, 1)) calc(25px * var(--nb-shadow-scale, 1)) rgba(15, 23, 42, calc(0.12 * var(--nb-shadow-alpha, 1)));
+  }
+
+  .btn-primary:hover {
+    background-color: var(--button-hover-color);
+  }
+
+  .btn-secondary:hover {
+    background-color: color-mix(in srgb, var(--button-color) 14%, transparent);
+  }
+
+  /* Карточки */
+  .card {
+    @apply shadow-nordic p-6;
+    background-color: var(--card-color-rgba, rgba(255, 255, 255, 1));
+    border-radius: var(--surface-radius, 16px);
+  }
+
+  /* Панель */
+  .panel {
+    @apply border;
+    background-color: var(--card-color-rgba, rgba(255, 255, 255, 1));
+    border-radius: var(--surface-radius, 16px);
+    border-width: var(--nb-border-width, 1px);
+    border-color: var(--nb-border-color, var(--color-border, #E2E8F0));
+  }
+
+  /* =============================
+     WordPress-like admin styling
+     Scoped to .nb-admin so public
+     site styles remain untouched.
+  ============================= */
+  .nb-admin {
+    background: #f0f0f1;
+    color: #1d2327;
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Inter, Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
+  }
+
+  .nb-admin-shell {
+    @apply min-h-screen flex;
+  }
+
+  .nb-admin-sidebar {
+    width: 240px;
+    background: #1d2327;
+    color: #f0f0f1;
+    @apply shrink-0;
+  }
+
+  .nb-admin-brand {
+    @apply px-4 py-4 flex items-center gap-3 border-b;
+    border-color: rgba(240, 240, 241, 0.12);
+  }
+
+  .nb-admin-brandMark {
+    @apply w-9 h-9 rounded flex items-center justify-center font-bold;
+    background: rgba(240, 240, 241, 0.12);
+    color: #f0f0f1;
+    letter-spacing: 0.02em;
+  }
+
+  .nb-admin-brandTitle {
+    @apply text-sm font-semibold leading-tight;
+  }
+
+  .nb-admin-brandSubtitle {
+    @apply text-xs mt-0.5;
+    color: rgba(240, 240, 241, 0.7);
+  }
+
+  .nb-admin-nav {
+    @apply px-2 py-3 flex flex-col gap-1;
+  }
+
+  .nb-admin-navItem {
+    @apply w-full text-left flex items-center gap-3 px-3 py-2 rounded text-sm transition;
+    color: rgba(240, 240, 241, 0.9);
+  }
+
+  .nb-admin-navItem:hover {
+    background: rgba(240, 240, 241, 0.06);
+  }
+
+  .nb-admin-navItem.is-active {
+    background: rgba(34, 113, 177, 0.22);
+    color: #ffffff;
+  }
+
+  .nb-admin-navIcon {
+    width: 18px;
+    text-align: center;
+    opacity: 0.95;
+  }
+
+  .nb-admin-main {
+    @apply flex-1 min-w-0;
+  }
+
+  .nb-admin-topbar {
+    @apply bg-white border-b;
+    border-color: #c3c4c7;
+  }
+
+  .nb-admin-topbarInner {
+    @apply px-6 py-4 flex items-center justify-between gap-4;
+  }
+
+  .nb-admin-pageTitle {
+    @apply text-xl font-semibold;
+    color: #1d2327;
+  }
+
+  .nb-admin-topbarActions {
+    @apply flex items-center gap-2 flex-wrap justify-end;
+  }
+
+  .nb-admin-content {
+    @apply px-6 py-6;
+  }
+
+  .nb-admin-notices {
+    @apply mb-5 space-y-3;
+  }
+
+  .nb-admin-notice {
+    @apply bg-white border-l-4 px-4 py-3 text-sm;
+    border-color: #2271b1;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+  }
+
+  .nb-admin-notice.is-error {
+    border-color: #d63638;
+  }
+
+  /* Override legacy UI primitives for admin only */
+  .nb-admin .btn {
+    @apply px-3 py-1.5 rounded border text-sm font-medium transition;
+    border-radius: 3px;
+  }
+
+  .nb-admin .btn-primary {
+    @apply text-white;
+    background: #2271b1;
+    border-color: #2271b1;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  .nb-admin .btn-primary:hover {
+    background: #135e96;
+    border-color: #135e96;
+  }
+
+  .nb-admin .btn-secondary {
+    background: #f6f7f7;
+    border-color: #c3c4c7;
+    color: #2271b1;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+  }
+
+  .nb-admin .btn-secondary:hover {
+    background: #f0f0f1;
+  }
+
+  .nb-admin .card {
+    @apply bg-white;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04) !important;
+    padding: 16px;
+  }
+
+  .nb-admin .panel {
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+  }
+
+  .nb-admin input[type='text'],
+  .nb-admin input[type='email'],
+  .nb-admin input[type='url'],
+  .nb-admin input[type='number'],
+  .nb-admin textarea,
+  .nb-admin select {
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    background: #fff;
+    color: #1d2327;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.07);
+  }
+
+  .nb-admin input[type='text']:focus,
+  .nb-admin input[type='email']:focus,
+  .nb-admin input[type='url']:focus,
+  .nb-admin input[type='number']:focus,
+  .nb-admin textarea:focus,
+  .nb-admin select:focus {
+    outline: none;
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+  }
+
+  .nb-admin table {
+    border-collapse: collapse;
+  }
+
+  .nb-admin thead th {
+    background: #f6f7f7;
+    color: #646970;
+    border-bottom: 1px solid #c3c4c7;
+  }
+
+  .nb-admin tbody tr:hover {
+    background: #f6f7f7;
+  }
+
+  /* Blocks table: larger preview on click (and slight hover zoom) */
+  .nb-admin .nb-previewThumb {
+    width: 72px;
+    height: 48px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #c3c4c7;
+    background: #f6f7f7;
+    padding: 0;
+    display: block;
+    cursor: zoom-in;
+  }
+
+  .nb-admin .nb-previewThumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 120ms ease;
+  }
+
+  .nb-admin .nb-previewThumb:hover img {
+    transform: scale(1.06);
+  }
+
+  /* WP-like row actions under title */
+  .nb-admin .nb-rowActions {
+    visibility: hidden;
+    color: #646970;
+    user-select: none;
+  }
+
+  .nb-admin tbody tr:hover .nb-rowActions {
+    visibility: visible;
+  }
+
+  .nb-admin .nb-rowAction {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    color: #2271b1;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .nb-admin .nb-rowAction:hover {
+    color: #135e96;
+    text-decoration: underline;
+  }
+
+  .nb-admin .nb-rowAction.is-danger {
+    color: #d63638;
+  }
+
+  .nb-admin .nb-rowAction.is-danger:hover {
+    color: #b32d2e;
+  }
+
+  .nb-admin .nb-rowActionSep {
+    margin: 0 6px;
+    color: #a7aaad;
+  }
+
+  .nb-admin .nb-rowActionMuted {
+    color: #a7aaad;
+  }
+
+  /* WP-like list filters (All / Published / Draft / Trash) */
+  .nb-admin .nb-wpFilters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+    color: #646970;
+  }
+
+  .nb-admin .nb-wpFiltersLeft {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+
+  .nb-admin .nb-wpFilterLink {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    color: #646970;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .nb-admin .nb-wpFilterLink:hover {
+    color: #1d2327;
+    text-decoration: underline;
+  }
+
+  .nb-admin .nb-wpFilterLink.is-active {
+    color: #1d2327;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: default;
+  }
+
+  .nb-admin .nb-wpFilterSep {
+    margin: 0 8px;
+    color: #c3c4c7;
+  }
+
+  .nb-admin .nb-wpFiltersRight {
+    color: #8c8f94;
+    white-space: nowrap;
+  }
+
+  .nb-adminModalOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .nb-adminModalBackdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
+  }
+
+  .nb-adminModalPanel {
+    position: relative;
+    width: min(960px, calc(100vw - 48px));
+    max-height: calc(100vh - 48px);
+    overflow: auto;
+  }
+
+  .nb-adminModalMedia {
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #f6f7f7;
+  }
+
+  .nb-adminModalMedia img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+/* ВАЖНО: чтобы не переписывать блоки, переопределяем border-width и box-shadow
+   для элементов, которые уже используют nb-card/nb-surface/nb-media.
+   Держим это в utilities-слое, чтобы побить tailwind utilities. */
+@layer utilities {
+  /* =========================================
+     Media surface overrides
+     - CSS vars are set via resolveElementStyle(..., 'surface')
+     - Works both when override key is on wrapper or on <img>/<video>
+     ========================================= */
+  [data-nb-override-key="mediaSurface"] img,
+  [data-nb-override-key="mediaSurface"] video {
+    object-fit: var(--nb-media-fit, var(--nb-media-fit-default, cover)) !important;
+    opacity: var(--nb-media-alpha, 1) !important;
+  }
+
+  img[data-nb-override-key="mediaSurface"],
+  video[data-nb-override-key="mediaSurface"] {
+    object-fit: var(--nb-media-fit, var(--nb-media-fit-default, cover)) !important;
+    opacity: var(--nb-media-alpha, 1) !important;
+  }
+
+  [data-nb-override-key="mediaSurface"]:not(img):not(video) {
+    position: relative;
+  }
+
+  [data-nb-override-key="mediaSurface"]:not(img):not(video)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--nb-media-overlay-color);
+    opacity: var(--nb-media-overlay-alpha);
+  }
+
+  /* Глобальный фон карточек/поверхностей.
+     Важно: делаем opt-out через data-nb-surface-bg="custom", чтобы отдельные блоки могли задать свой фон. */
+  .nb-card:not([data-nb-surface-bg="custom"]),
+  .nb-surface:not([data-nb-surface-bg="custom"]) {
+    background-color: var(--card-color-rgba, rgba(255, 255, 255, 1)) !important;
+  }
+
+  /* Авто-режим: фон от текущего цвета текста (currentColor) + прозрачность.
+     Включается через data-nb-card-bg="auto" на <html>. */
+  @supports (background-color: rgb(from currentColor r g b / 0.5)) {
+    [data-nb-card-bg="auto"] .nb-card:not([data-nb-surface-bg="custom"]),
+    [data-nb-card-bg="auto"] .nb-surface:not([data-nb-surface-bg="custom"]) {
+      background-color: rgb(from currentColor r g b / var(--card-opacity, 1)) !important;
+    }
+  }
+
+  /* Glass mode: keeps the same background-color logic, but adds backdrop blur.
+     Enabled via data-nb-card-bg="glass" on <html> (Global Design) or per-block wrappers. */
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    [data-nb-card-bg="glass"] .nb-card:not([data-nb-surface-bg="custom"]),
+    [data-nb-card-bg="glass"] .nb-surface:not([data-nb-surface-bg="custom"]) {
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      backdrop-filter: blur(14px) saturate(140%);
+    }
+  }
+
+  .nb-card.border,
+  .nb-surface.border,
+  .nb-media.border {
+    border-width: var(--nb-border-width, 1px) !important;
+  }
+
+  /* Border color for surfaces/cards should come from Global Design tokens.
+     Opt-out for special cases via data-nb-border-color="custom" on the element. */
+  .nb-card.border:not([data-nb-border-color="custom"]),
+  .nb-surface.border:not([data-nb-border-color="custom"]),
+  .nb-card.border-2:not([data-nb-border-color="custom"]),
+  .nb-surface.border-2:not([data-nb-border-color="custom"]),
+  .nb-card.border-4:not([data-nb-border-color="custom"]),
+  .nb-surface.border-4:not([data-nb-border-color="custom"]) {
+    border-color: var(--nb-border-color, var(--color-border, #E2E8F0));
+  }
+
+  .nb-card.border-2,
+  .nb-surface.border-2,
+  .nb-media.border-2 {
+    border-width: calc(var(--nb-border-width, 1px) * 2) !important;
+  }
+
+  .nb-card.border-4,
+  .nb-surface.border-4,
+  .nb-media.border-4 {
+    border-width: calc(var(--nb-border-width, 1px) * 4) !important;
+  }
+
+  .shadow-nordic,
+  .nb-card.shadow-nordic,
+  .nb-surface.shadow-nordic,
+  .nb-media.shadow-nordic {
+    box-shadow:
+      0 calc(10px * var(--nb-shadow-scale, 1))
+      calc(25px * var(--nb-shadow-scale, 1))
+      rgba(15, 23, 42, calc(0.12 * var(--nb-shadow-alpha, 1))) !important;
+  }
+
+  @supports (color: rgb(from #000 r g b / 1)) {
+    .shadow-nordic,
+    .nb-card.shadow-nordic,
+    .nb-surface.shadow-nordic,
+    .nb-media.shadow-nordic {
+      box-shadow:
+        0 calc(10px * var(--nb-shadow-scale, 1))
+        calc(25px * var(--nb-shadow-scale, 1))
+        rgb(from var(--nb-shadow-color, rgba(15, 23, 42, 1)) r g b / calc(0.12 * var(--nb-shadow-alpha, 1))) !important;
+    }
+  }
+
+  .shadow-nordic-lg,
+  .nb-card.shadow-nordic-lg,
+  .nb-surface.shadow-nordic-lg,
+  .nb-media.shadow-nordic-lg {
+    box-shadow:
+      0 calc(18px * var(--nb-shadow-scale, 1))
+      calc(45px * var(--nb-shadow-scale, 1))
+      rgba(15, 23, 42, calc(0.18 * var(--nb-shadow-alpha, 1))) !important;
+  }
+
+  @supports (color: rgb(from #000 r g b / 1)) {
+    .shadow-nordic-lg,
+    .nb-card.shadow-nordic-lg,
+    .nb-surface.shadow-nordic-lg,
+    .nb-media.shadow-nordic-lg {
+      box-shadow:
+        0 calc(18px * var(--nb-shadow-scale, 1))
+        calc(45px * var(--nb-shadow-scale, 1))
+        rgb(from var(--nb-shadow-color, rgba(15, 23, 42, 1)) r g b / calc(0.18 * var(--nb-shadow-alpha, 1))) !important;
+    }
+  }
+
+  /* =========================================
+     Reveal: лёгкая анимация появления (без JS)
+     Включается только через data-nb-reveal-enabled="1" на <html>.
+     ========================================= */
+  @supports (animation-timeline: view()) {
+    @keyframes nb-reveal {
+      to {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+    }
+
+    [data-nb-reveal-enabled="1"] [data-nb-reveal="1"] {
+      opacity: 0;
+      transform: translateY(var(--nb-reveal-distance, 12px));
+      animation: nb-reveal var(--nb-reveal-duration, 600ms) var(--nb-reveal-easing, cubic-bezier(0.2, 0.7, 0.2, 1)) forwards;
+      animation-timeline: view();
+      animation-range: entry 12% cover 30%;
+      will-change: transform, opacity;
+    }
+
+    [data-nb-reveal-enabled="1"] [data-nb-reveal="1"][data-nb-reveal-style="fade"] {
+      transform: none;
+    }
+
+    [data-nb-reveal-enabled="1"] [data-nb-reveal="1"][data-nb-reveal-style="from-left"] {
+      transform: translateX(calc(var(--nb-reveal-distance, 12px) * -1));
+    }
+
+    [data-nb-reveal-enabled="1"] [data-nb-reveal="1"][data-nb-reveal-style="from-right"] {
+      transform: translateX(var(--nb-reveal-distance, 12px));
+    }
+
+    [data-nb-reveal-enabled="1"] [data-nb-reveal="1"][data-nb-reveal-style="scale"] {
+      transform: scale(0.98);
+    }
+
+    [data-nb-reveal-enabled="1"] [data-nb-reveal="1"][data-nb-reveal-style="blur"] {
+      filter: blur(6px);
+    }
+
+    [data-nb-reveal-enabled="1"] [data-nb-reveal="1"][data-nb-reveal-style="rotate"] {
+      transform: rotate(-1deg) translateY(var(--nb-reveal-distance, 12px));
+    }
+
+    /* Desktop-only режим: на мобилке отключаем анимацию */
+    @media (max-width: 768px) {
+      [data-nb-reveal-enabled="1"][data-nb-reveal-desktop-only="1"] [data-nb-reveal="1"] {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        animation: none;
+      }
+    }
+  }
+}
+
+/* Скроллбар в скандинавском стиле */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F5F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D1D1D1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B0B0B0;
+}
+
+/* Скрыть скроллбар визуально (прокрутка остаётся) */
+.nb-scrollbar-none {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge legacy */
+}
+
+.nb-scrollbar-none::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Тонкий скроллбар 2px (без hover), чтобы не было "дёрганья" при появлении */
+.nb-scrollbar-thin {
+  scrollbar-width: thin; /* Firefox (px недоступны) */
+}
+
+.nb-scrollbar-thin::-webkit-scrollbar {
+  width: 2px;
+  height: 2px;
+}

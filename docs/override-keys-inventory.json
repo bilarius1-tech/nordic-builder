@@ -1,0 +1,614 @@
+{
+  "scannedFiles": 45,
+  "totals": {
+    "ctaButton": 9,
+    "kicker": 11,
+    "title": 27,
+    "subtitle": 23,
+    "separator": 1,
+    "itemTitle": 8,
+    "itemMeta": 4,
+    "itemToggle": 1,
+    "qtyLabel": 2,
+    "lineTotal": 3,
+    "ctaButton1": 2,
+    "ctaButton2": 2,
+    "totalLabel": 3,
+    "totalValue": 3,
+    "breakdown": 3,
+    "note": 1,
+    "accordionIcon": 1,
+    "itemText": 6,
+    "itemSubtitle": 4,
+    "asideTitle": 1,
+    "asideText": 1,
+    "footerTitle": 8,
+    "footerLink": 8,
+    "footerText": 12,
+    "footerButton": 1,
+    "fieldLabel": 4,
+    "fieldInput": 3,
+    "consentText": 1,
+    "submitButton": 2,
+    "successTitle": 1,
+    "successText": 1,
+    "text": 1,
+    "badge": 2,
+    "meta": 2,
+    "panel": 4,
+    "primaryButton": 9,
+    "secondaryButton": 5,
+    "feature": 2,
+    "statsValue": 2,
+    "statsLabel": 2,
+    "badgeSurface": 1,
+    "mediaSurface": 2,
+    "body": 7,
+    "navLink": 8,
+    "navTitle": 2,
+    "rubricChip": 1,
+    "menuTitle": 2,
+    "menuLink": 4,
+    "lead": 2,
+    "metaLeft": 1,
+    "metaRight": 1,
+    "authorName": 2,
+    "coverCaption": 1,
+    "pullQuote": 1,
+    "pullQuoteAuthor": 1,
+    "authorRole": 1,
+    "authorBio": 1,
+    "intro": 3,
+    "ctaButtonText": 6,
+    "noteText": 1,
+    "billingHint": 1,
+    "planBadge": 4,
+    "planDescription": 1,
+    "priceText": 5,
+    "oldPriceText": 4,
+    "priceNote": 1,
+    "featureItem": 1,
+    "planName": 4,
+    "cellText": 1,
+    "rowGroupLabel": 3,
+    "rowLabel": 3,
+    "rowHint": 3,
+    "slideMeta": 2,
+    "slideTitle": 2,
+    "slideSubtitle": 2,
+    "slideButton": 2,
+    "itemName": 1,
+    "verifiedBadge": 1,
+    "itemTag": 1,
+    "ratingScore": 1,
+    "itemLink": 1
+  },
+  "blocks": [
+    {
+      "blockId": "about-photo-text-01",
+      "file": "frontend/src/blocks/about-photo-text-01/Editor.tsx",
+      "keys": [
+        "ctaButton",
+        "kicker",
+        "title",
+        "subtitle"
+      ]
+    },
+    {
+      "blockId": "advantages-magazine-01",
+      "file": "frontend/src/blocks/advantages-magazine-01/Editor.tsx",
+      "keys": []
+    },
+    {
+      "blockId": "advantages-magazine-11",
+      "file": "frontend/src/blocks/advantages-magazine-11/Editor.tsx",
+      "keys": []
+    },
+    {
+      "blockId": "code-codepen-01",
+      "file": "frontend/src/blocks/code-codepen-01/Editor.tsx",
+      "keys": []
+    },
+    {
+      "blockId": "code-embed-01",
+      "file": "frontend/src/blocks/code-embed-01/Editor.tsx",
+      "keys": []
+    },
+    {
+      "blockId": "code-inline-01",
+      "file": "frontend/src/blocks/code-inline-01/Editor.tsx",
+      "keys": []
+    },
+    {
+      "blockId": "code-widgets-01",
+      "file": "frontend/src/blocks/code-widgets-01/Editor.tsx",
+      "keys": []
+    },
+    {
+      "blockId": "contacts-magazine-01",
+      "file": "frontend/src/blocks/contacts-magazine-01/Editor.tsx",
+      "keys": []
+    },
+    {
+      "blockId": "contacts-magazine-02",
+      "file": "frontend/src/blocks/contacts-magazine-02/Editor.tsx",
+      "keys": []
+    },
+    {
+      "blockId": "design-block-01",
+      "file": "frontend/src/blocks/design-block-01/Editor.tsx",
+      "keys": []
+    },
+    {
+      "blockId": "divider-marquee-01",
+      "file": "frontend/src/blocks/divider-marquee-01/Editor.tsx",
+      "keys": [
+        "separator"
+      ]
+    },
+    {
+      "blockId": "estimate-calculator-01",
+      "file": "frontend/src/blocks/estimate-calculator-01/Editor.tsx",
+      "keys": [
+        "itemTitle",
+        "itemMeta",
+        "itemToggle",
+        "qtyLabel",
+        "lineTotal",
+        "ctaButton1",
+        "ctaButton2",
+        "totalLabel",
+        "totalValue",
+        "breakdown",
+        "note",
+        "title",
+        "subtitle"
+      ]
+    },
+    {
+      "blockId": "faq-accordion-01",
+      "file": "frontend/src/blocks/faq-accordion-01/Editor.tsx",
+      "keys": [
+        "accordionIcon",
+        "title",
+        "subtitle",
+        "itemTitle",
+        "itemText"
+      ]
+    },
+    {
+      "blockId": "faq-magazine-01",
+      "file": "frontend/src/blocks/faq-magazine-01/Editor.tsx",
+      "keys": [
+        "kicker",
+        "title",
+        "subtitle",
+        "itemTitle",
+        "itemSubtitle"
+      ]
+    },
+    {
+      "blockId": "faq-magazine-05",
+      "file": "frontend/src/blocks/faq-magazine-05/Editor.tsx",
+      "keys": [
+        "asideTitle",
+        "asideText",
+        "kicker",
+        "title",
+        "subtitle",
+        "itemTitle",
+        "itemSubtitle"
+      ]
+    },
+    {
+      "blockId": "footer-magazine-01",
+      "file": "frontend/src/blocks/footer-magazine-01/Editor.tsx",
+      "keys": [
+        "footerTitle",
+        "footerLink",
+        "footerText"
+      ]
+    },
+    {
+      "blockId": "footer-magazine-03",
+      "file": "frontend/src/blocks/footer-magazine-03/Editor.tsx",
+      "keys": [
+        "footerTitle",
+        "footerButton",
+        "footerLink",
+        "footerText"
+      ]
+    },
+    {
+      "blockId": "form-project-01",
+      "file": "frontend/src/blocks/form-project-01/Editor.tsx",
+      "keys": [
+        "fieldLabel",
+        "fieldInput",
+        "consentText",
+        "submitButton",
+        "successTitle",
+        "successText",
+        "title",
+        "text"
+      ]
+    },
+    {
+      "blockId": "gallery-magazine-02",
+      "file": "frontend/src/blocks/gallery-magazine-02/Editor.tsx",
+      "keys": []
+    },
+    {
+      "blockId": "gallery-magazine-04",
+      "file": "frontend/src/blocks/gallery-magazine-04/Editor.tsx",
+      "keys": []
+    },
+    {
+      "blockId": "grids-bento-01",
+      "file": "frontend/src/blocks/grids-bento-01/Editor.tsx",
+      "keys": []
+    },
+    {
+      "blockId": "hero-cover-04",
+      "file": "frontend/src/blocks/hero-cover-04/Editor.tsx",
+      "keys": [
+        "badge",
+        "meta",
+        "panel",
+        "primaryButton",
+        "secondaryButton",
+        "title",
+        "subtitle",
+        "feature",
+        "statsValue",
+        "statsLabel"
+      ]
+    },
+    {
+      "blockId": "hero-magazine-01",
+      "file": "frontend/src/blocks/hero-magazine-01/Editor.tsx",
+      "keys": [
+        "primaryButton",
+        "kicker",
+        "title",
+        "subtitle"
+      ]
+    },
+    {
+      "blockId": "hero-reference-01",
+      "file": "frontend/src/blocks/hero-reference-01/Editor.tsx",
+      "keys": [
+        "badgeSurface",
+        "meta",
+        "panel",
+        "feature",
+        "statsValue",
+        "statsLabel",
+        "primaryButton",
+        "secondaryButton",
+        "mediaSurface",
+        "badge",
+        "title",
+        "subtitle"
+      ]
+    },
+    {
+      "blockId": "hero-split-illustration-01",
+      "file": "frontend/src/blocks/hero-split-illustration-01/Editor.tsx",
+      "keys": [
+        "primaryButton",
+        "mediaSurface",
+        "title",
+        "body"
+      ]
+    },
+    {
+      "blockId": "hero-video-01",
+      "file": "frontend/src/blocks/hero-video-01/Editor.tsx",
+      "keys": [
+        "primaryButton",
+        "secondaryButton",
+        "kicker",
+        "title",
+        "subtitle"
+      ]
+    },
+    {
+      "blockId": "media-video-grid-01",
+      "file": "frontend/src/blocks/media-video-grid-01/Editor.tsx",
+      "keys": [
+        "title",
+        "subtitle"
+      ]
+    },
+    {
+      "blockId": "media-video-spotlight-01",
+      "file": "frontend/src/blocks/media-video-spotlight-01/Editor.tsx",
+      "keys": [
+        "itemText",
+        "title",
+        "subtitle",
+        "body"
+      ]
+    },
+    {
+      "blockId": "media-video-stories-01",
+      "file": "frontend/src/blocks/media-video-stories-01/Editor.tsx",
+      "keys": [
+        "title",
+        "subtitle"
+      ]
+    },
+    {
+      "blockId": "menu-magazine-01",
+      "file": "frontend/src/blocks/menu-magazine-01/Editor.tsx",
+      "keys": []
+    },
+    {
+      "blockId": "menu-magazine-02",
+      "file": "frontend/src/blocks/menu-magazine-02/Editor.tsx",
+      "keys": [
+        "navLink",
+        "navTitle"
+      ]
+    },
+    {
+      "blockId": "page-article-toc-01",
+      "file": "frontend/src/blocks/page-article-toc-01/Editor.tsx",
+      "keys": [
+        "rubricChip",
+        "body",
+        "menuTitle",
+        "menuLink",
+        "kicker",
+        "title",
+        "lead",
+        "metaLeft",
+        "metaRight",
+        "authorName",
+        "coverCaption",
+        "pullQuote",
+        "pullQuoteAuthor",
+        "authorRole",
+        "authorBio"
+      ]
+    },
+    {
+      "blockId": "page-policy-01",
+      "file": "frontend/src/blocks/page-policy-01/Editor.tsx",
+      "keys": [
+        "menuTitle",
+        "menuLink",
+        "subtitle",
+        "intro",
+        "body",
+        "title"
+      ]
+    },
+    {
+      "blockId": "partners-team-01",
+      "file": "frontend/src/blocks/partners-team-01/Editor.tsx",
+      "keys": [
+        "kicker",
+        "title",
+        "subtitle",
+        "itemTitle",
+        "itemSubtitle",
+        "itemText"
+      ]
+    },
+    {
+      "blockId": "partners-team-02",
+      "file": "frontend/src/blocks/partners-team-02/Editor.tsx",
+      "keys": [
+        "kicker",
+        "title",
+        "subtitle",
+        "itemTitle",
+        "itemSubtitle"
+      ]
+    },
+    {
+      "blockId": "pricing-calculator-01",
+      "file": "frontend/src/blocks/pricing-calculator-01/Editor.tsx",
+      "keys": [
+        "itemTitle",
+        "itemMeta",
+        "lineTotal",
+        "qtyLabel",
+        "totalLabel",
+        "totalValue",
+        "breakdown",
+        "ctaButton",
+        "ctaButtonText",
+        "noteText",
+        "title",
+        "subtitle"
+      ]
+    },
+    {
+      "blockId": "pricing-cards-01",
+      "file": "frontend/src/blocks/pricing-cards-01/Editor.tsx",
+      "keys": [
+        "billingHint",
+        "planBadge",
+        "planDescription",
+        "priceText",
+        "oldPriceText",
+        "priceNote",
+        "ctaButton",
+        "featureItem",
+        "title",
+        "subtitle",
+        "planName",
+        "ctaButtonText"
+      ]
+    },
+    {
+      "blockId": "pricing-table-01",
+      "file": "frontend/src/blocks/pricing-table-01/Editor.tsx",
+      "keys": [
+        "cellText",
+        "planName",
+        "planBadge",
+        "priceText",
+        "oldPriceText",
+        "rowGroupLabel",
+        "rowLabel",
+        "rowHint",
+        "ctaButton",
+        "ctaButtonText",
+        "title",
+        "subtitle"
+      ]
+    },
+    {
+      "blockId": "products-catalog-07",
+      "file": "frontend/src/blocks/products-catalog-07/Editor.tsx",
+      "keys": []
+    },
+    {
+      "blockId": "slider-coverflow-01",
+      "file": "frontend/src/blocks/slider-coverflow-01/Editor.tsx",
+      "keys": [
+        "kicker",
+        "title",
+        "subtitle",
+        "slideMeta",
+        "slideTitle",
+        "slideSubtitle"
+      ]
+    },
+    {
+      "blockId": "slider-splitreveal-01",
+      "file": "frontend/src/blocks/slider-splitreveal-01/Editor.tsx",
+      "keys": [
+        "slideMeta",
+        "slideButton",
+        "kicker",
+        "title",
+        "subtitle",
+        "slideTitle",
+        "slideSubtitle"
+      ]
+    },
+    {
+      "blockId": "steps-magazine-01",
+      "file": "frontend/src/blocks/steps-magazine-01/Editor.tsx",
+      "keys": []
+    },
+    {
+      "blockId": "test-sandbox-01",
+      "file": "frontend/src/blocks/test-sandbox-01/Editor.tsx",
+      "keys": [
+        "panel",
+        "primaryButton",
+        "title",
+        "subtitle",
+        "body"
+      ]
+    },
+    {
+      "blockId": "testimonials-magazine-01",
+      "file": "frontend/src/blocks/testimonials-magazine-01/Editor.tsx",
+      "keys": [
+        "itemName",
+        "verifiedBadge",
+        "itemTag",
+        "itemMeta",
+        "ratingScore",
+        "itemText",
+        "itemLink",
+        "ctaButton",
+        "title",
+        "subtitle"
+      ]
+    },
+    {
+      "blockId": "text-accent-01",
+      "file": "frontend/src/blocks/text-accent-01/Editor.tsx",
+      "keys": [
+        "kicker",
+        "title",
+        "lead",
+        "itemText"
+      ]
+    }
+  ],
+  "canon": {
+    "canonicalKeys": [
+      "kicker",
+      "title",
+      "subtitle",
+      "body",
+      "lead",
+      "intro",
+      "primaryButton",
+      "secondaryButton",
+      "itemTitle",
+      "itemSubtitle",
+      "itemText",
+      "itemMeta",
+      "itemLink",
+      "itemButton",
+      "itemSurface",
+      "itemName",
+      "itemTag",
+      "mediaSurface",
+      "coverCaption",
+      "panel",
+      "badgeSurface",
+      "badgeText",
+      "navTitle",
+      "navLink",
+      "menuTitle",
+      "menuLink",
+      "footerTitle",
+      "footerText",
+      "footerLink",
+      "fieldLabel",
+      "fieldInput",
+      "consentText",
+      "submitButton",
+      "successTitle",
+      "successText"
+    ],
+    "legacyAliases": {
+      "ctaButton": {
+        "to": "primaryButton"
+      },
+      "ctaButton1": {
+        "to": "primaryButton"
+      },
+      "ctaButton2": {
+        "to": "secondaryButton"
+      },
+      "ctaButtonText": {
+        "to": "primaryButton"
+      },
+      "contentCard": {
+        "to": "panel"
+      },
+      "ctaCard": {
+        "to": "panel"
+      },
+      "itemCard": {
+        "to": "itemSurface"
+      },
+      "itemCta": {
+        "to": "itemButton"
+      },
+      "submitButtonText": {
+        "to": "submitButton"
+      },
+      "badge": {
+        "to": "badgeText"
+      }
+    },
+    "discouragedKeys": {
+      "contentCard": "Не используем 'Card' как сущность без ясной семантики. Если это контейнер — называем panel/mediaSurface/badgeSurface.",
+      "ctaCard": "Не используем 'Card' как сущность без ясной семантики. Если это контейнер — называем panel/mediaSurface/badgeSurface.",
+      "footerButton": "Footer CTA должен быть primaryButton/secondaryButton или отдельный семантический ключ + регистрация в registry."
+    }
+  }
+}

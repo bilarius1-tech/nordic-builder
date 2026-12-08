@@ -1,0 +1,69 @@
+export const {{defaultConst}} = {
+  backgroundPreset: 'light',
+  autoTone: true,
+  useCustomTextColors: false,
+
+{{#if hasMedia}}
+  mediaImage: '{{mediaImageDefault}}',
+  mediaImageAlt: '{{mediaImageAltDefault}}',
+  mediaIcon: { icon: 'fa-star', style: 'fas', color: 'var(--color-primary)' },
+{{/if}}
+
+{{#if hasTitle}}
+  title: '{{titleDefault}}',
+  titleTag: '{{titleTagDefault}}',
+{{/if}}
+{{#if hasSubtitle}}
+  subtitle: '{{subtitleDefault}}',
+{{/if}}
+
+{{#if hasKicker}}
+  kicker: '{{kickerDefault}}',
+{{/if}}
+
+{{#if hasBody}}
+  body: '{{bodyDefault}}',
+{{/if}}
+
+{{#if hasItems}}
+  items: [
+    {
+      id: 'item_1',
+      title: 'Первый элемент',
+      text: 'Короткое описание элемента. Заголовок и текст редактируются прямо на холсте.',
+      meta: 'Мета',
+      showButton: true,
+      buttonText: 'Подробнее',
+      link: { kind: 'external', href: 'https://example.com', target: '_blank' },
+    },
+    {
+      id: 'item_2',
+      title: 'Второй элемент',
+      text: 'Можно добавлять/удалять/дублировать элементы в настройках (repeater).',
+      meta: '',
+      showButton: true,
+      buttonText: 'Открыть',
+      link: { kind: 'scroll', href: '#top', target: '_self' },
+    },
+    {
+      id: 'item_3',
+      title: 'Третий элемент',
+      text: 'Эту структуру легко превратить в карточки, аккордеон, таблицу и т.п.',
+      meta: '',
+      showButton: false,
+      buttonText: 'Скрыто',
+      link: { kind: 'none', href: '', target: '_self' },
+    },
+  ],
+{{/if}}
+
+{{#if hasCta}}
+  showPrimary: true,
+  primaryText: '{{ctaDefault}}',
+  primaryLink: { kind: 'external', href: 'https://t.me/yourusername', target: '_blank' },
+
+  showSecondary: false,
+  secondaryText: 'Подробнее',
+  secondaryLink: { kind: 'none', href: '', target: '_self' },
+{{/if}}
+}

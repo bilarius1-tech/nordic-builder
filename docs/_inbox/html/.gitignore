@@ -1,0 +1,6 @@
+# Inbox folder: keep repo clean.
+# You can drop any HTML/assets here without affecting git status.
+*
+
+!.gitignore
+!README.md

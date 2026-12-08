@@ -1,0 +1,42 @@
+export const newsCompact01Default = {
+  backgroundPreset: 'light',
+  title: 'Короткие новости',
+  subtitle: 'Компактный блок для боковых зон, нижней части страницы или короткой ленты обновлений.',
+  showCategory: true,
+  showDate: true,
+  showExcerpt: false,
+  items: [
+    {
+      id: 'news_compact_1',
+      title: 'Вышел новый runtime для schema blocks',
+      excerpt: 'Теперь слот рендерит preset-based блоки, а не только отдельные pilot типы.',
+      category: 'Runtime',
+      publishedAt: '2026-03-09',
+      link: { kind: 'internal', href: '/blog/schema-runtime', target: '_self' },
+    },
+    {
+      id: 'news_compact_2',
+      title: 'В builder появились новые news templates',
+      excerpt: 'Добавлены featured, timeline и compact представления.',
+      category: 'Библиотека',
+      publishedAt: '2026-03-08',
+      link: { kind: 'internal', href: '/blog/news-templates', target: '_self' },
+    },
+    {
+      id: 'news_compact_3',
+      title: 'Экспорт в InstantCMS стал богаче',
+      excerpt: 'Публикация сохраняет schemaKind, preset и contentModel.',
+      category: 'Publish',
+      publishedAt: '2026-03-07',
+      link: { kind: 'internal', href: '/blog/publish-layer', target: '_self' },
+    },
+    {
+      id: 'news_compact_4',
+      title: 'Новый слой готовит почву для универсальных contracts',
+      excerpt: 'Следом можно перейти к более декларативному schema DSL.',
+      category: 'Roadmap',
+      publishedAt: '2026-03-06',
+      link: { kind: 'internal', href: '/blog/roadmap', target: '_self' },
+    },
+  ],
+}

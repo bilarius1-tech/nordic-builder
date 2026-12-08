@@ -1,0 +1,23 @@
+{{#if hasIcon}}
+<div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4">
+  <i className={`${icon} ${iconStyle} text-3xl`} style={{ color: iconColor }} />
+</div>
+{{/if}}
+{{#if hasTitle}}
+<h1 className="text-4xl md:text-5xl lg:text-6xl font-bold">{title}</h1>
+{{/if}}
+{{#if hasSubtitle}}
+<h3 className="text-xl md:text-2xl font-medium opacity-80">{subtitle}</h3>
+{{/if}}
+{{#if hasDescription}}
+<p className="text-lg md:text-xl leading-relaxed opacity-90">{description}</p>
+{{/if}}
+{{#if hasButton}}
+{showButton && (
+  <button className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold">
+    {buttonIcon && buttonIconPosition === 'left' && <i className={buttonIcon} />}
+    <span>{buttonText}</span>
+    {buttonIcon && buttonIconPosition === 'right' && <i className={buttonIcon} />}
+  </button>
+)}
+{{/if}}

@@ -1,0 +1,61 @@
+/* Minimal self-hosted font faces for offline-friendly editor + export.
+   We reference @fontsource package files directly and only keep woff2.
+
+   NOTE: unicode-range here is approximate (enough for RU/EN sites).
+*/
+
+:root {
+  /* Defaults, overridden by globalDesign via CSS vars */
+  --heading-font: 'Oswald', sans-serif;
+  --subheading-font: 'Roboto', sans-serif;
+}
+
+/* Basic unicode ranges */
+/* Cyrillic + Cyrillic Supplement + Cyrillic Extended */
+/* U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F */
+/* Latin + Latin-1 Supplement */
+/* U+0000-00FF */
+/* Latin Extended */
+/* U+0100-024F, U+1E00-1EFF */
+
+/* Oswald */
+@font-face { font-family: 'Oswald'; font-style: normal; font-weight: 400; font-display: swap; src: url('@fontsource/oswald/files/oswald-cyrillic-ext-400-normal.woff2') format('woff2'); unicode-range: U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F; }
+@font-face { font-family: 'Oswald'; font-style: normal; font-weight: 400; font-display: swap; src: url('@fontsource/oswald/files/oswald-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0000-024F, U+1E00-1EFF; }
+@font-face { font-family: 'Oswald'; font-style: normal; font-weight: 700; font-display: swap; src: url('@fontsource/oswald/files/oswald-cyrillic-ext-700-normal.woff2') format('woff2'); unicode-range: U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F; }
+@font-face { font-family: 'Oswald'; font-style: normal; font-weight: 700; font-display: swap; src: url('@fontsource/oswald/files/oswald-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0000-024F, U+1E00-1EFF; }
+
+/* Roboto */
+@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 400; font-display: swap; src: url('@fontsource/roboto/files/roboto-cyrillic-ext-400-normal.woff2') format('woff2'); unicode-range: U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F; }
+@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 400; font-display: swap; src: url('@fontsource/roboto/files/roboto-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0000-024F, U+1E00-1EFF; }
+@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 700; font-display: swap; src: url('@fontsource/roboto/files/roboto-cyrillic-ext-700-normal.woff2') format('woff2'); unicode-range: U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F; }
+@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 700; font-display: swap; src: url('@fontsource/roboto/files/roboto-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0000-024F, U+1E00-1EFF; }
+
+/* Inter */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('@fontsource/inter/files/inter-cyrillic-ext-400-normal.woff2') format('woff2'); unicode-range: U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('@fontsource/inter/files/inter-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0000-024F, U+1E00-1EFF; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('@fontsource/inter/files/inter-cyrillic-ext-700-normal.woff2') format('woff2'); unicode-range: U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; font-display: swap; src: url('@fontsource/inter/files/inter-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0000-024F, U+1E00-1EFF; }
+
+/* Playfair Display */
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400; font-display: swap; src: url('@fontsource/playfair-display/files/playfair-display-cyrillic-400-normal.woff2') format('woff2'); unicode-range: U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 400; font-display: swap; src: url('@fontsource/playfair-display/files/playfair-display-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0000-024F, U+1E00-1EFF; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 700; font-display: swap; src: url('@fontsource/playfair-display/files/playfair-display-cyrillic-700-normal.woff2') format('woff2'); unicode-range: U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F; }
+@font-face { font-family: 'Playfair Display'; font-style: normal; font-weight: 700; font-display: swap; src: url('@fontsource/playfair-display/files/playfair-display-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0000-024F, U+1E00-1EFF; }
+
+/* Merriweather */
+@font-face { font-family: 'Merriweather'; font-style: normal; font-weight: 400; font-display: swap; src: url('@fontsource/merriweather/files/merriweather-cyrillic-ext-400-normal.woff2') format('woff2'); unicode-range: U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F; }
+@font-face { font-family: 'Merriweather'; font-style: normal; font-weight: 400; font-display: swap; src: url('@fontsource/merriweather/files/merriweather-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0000-024F, U+1E00-1EFF; }
+@font-face { font-family: 'Merriweather'; font-style: normal; font-weight: 700; font-display: swap; src: url('@fontsource/merriweather/files/merriweather-cyrillic-ext-700-normal.woff2') format('woff2'); unicode-range: U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F; }
+@font-face { font-family: 'Merriweather'; font-style: normal; font-weight: 700; font-display: swap; src: url('@fontsource/merriweather/files/merriweather-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0000-024F, U+1E00-1EFF; }
+
+/* Cormorant */
+@font-face { font-family: 'Cormorant'; font-style: normal; font-weight: 400; font-display: swap; src: url('@fontsource/cormorant/files/cormorant-cyrillic-ext-400-normal.woff2') format('woff2'); unicode-range: U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F; }
+@font-face { font-family: 'Cormorant'; font-style: normal; font-weight: 400; font-display: swap; src: url('@fontsource/cormorant/files/cormorant-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0000-024F, U+1E00-1EFF; }
+@font-face { font-family: 'Cormorant'; font-style: normal; font-weight: 700; font-display: swap; src: url('@fontsource/cormorant/files/cormorant-cyrillic-ext-700-normal.woff2') format('woff2'); unicode-range: U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F; }
+@font-face { font-family: 'Cormorant'; font-style: normal; font-weight: 700; font-display: swap; src: url('@fontsource/cormorant/files/cormorant-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0000-024F, U+1E00-1EFF; }
+
+/* Literata */
+@font-face { font-family: 'Literata'; font-style: normal; font-weight: 400; font-display: swap; src: url('@fontsource/literata/files/literata-cyrillic-ext-400-normal.woff2') format('woff2'); unicode-range: U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F; }
+@font-face { font-family: 'Literata'; font-style: normal; font-weight: 400; font-display: swap; src: url('@fontsource/literata/files/literata-latin-ext-400-normal.woff2') format('woff2'); unicode-range: U+0000-024F, U+1E00-1EFF; }
+@font-face { font-family: 'Literata'; font-style: normal; font-weight: 700; font-display: swap; src: url('@fontsource/literata/files/literata-cyrillic-ext-700-normal.woff2') format('woff2'); unicode-range: U+0400-052F, U+1C80-1C8F, U+2DE0-2DFF, U+A640-A69F; }
+@font-face { font-family: 'Literata'; font-style: normal; font-weight: 700; font-display: swap; src: url('@fontsource/literata/files/literata-latin-ext-700-normal.woff2') format('woff2'); unicode-range: U+0000-024F, U+1E00-1EFF; }

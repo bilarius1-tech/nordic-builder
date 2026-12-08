@@ -1,0 +1,196 @@
+# Override Keys Inventory
+
+- Scanned files: 45
+- Unique keys: 81
+- Canonical keys: 35
+
+## Top Keys
+
+- title: 27
+- subtitle: 23
+- footerText: 12
+- kicker: 11
+- ctaButton: 9
+- primaryButton: 9
+- footerLink: 8
+- footerTitle: 8
+- itemTitle: 8
+- navLink: 8
+- body: 7
+- ctaButtonText: 6
+- itemText: 6
+- priceText: 5
+- secondaryButton: 5
+- fieldLabel: 4
+- itemMeta: 4
+- itemSubtitle: 4
+- menuLink: 4
+- oldPriceText: 4
+- panel: 4
+- planBadge: 4
+- planName: 4
+- breakdown: 3
+- fieldInput: 3
+- intro: 3
+- lineTotal: 3
+- rowGroupLabel: 3
+- rowHint: 3
+- rowLabel: 3
+- totalLabel: 3
+- totalValue: 3
+- authorName: 2
+- badge: 2
+- ctaButton1: 2
+- ctaButton2: 2
+- feature: 2
+- lead: 2
+- mediaSurface: 2
+- menuTitle: 2
+- meta: 2
+- navTitle: 2
+- qtyLabel: 2
+- slideButton: 2
+- slideMeta: 2
+- slideSubtitle: 2
+- slideTitle: 2
+- statsLabel: 2
+- statsValue: 2
+- submitButton: 2
+- accordionIcon: 1
+- asideText: 1
+- asideTitle: 1
+- authorBio: 1
+- authorRole: 1
+- badgeSurface: 1
+- billingHint: 1
+- cellText: 1
+- consentText: 1
+- coverCaption: 1
+- featureItem: 1
+- footerButton: 1
+- itemLink: 1
+- itemName: 1
+- itemTag: 1
+- itemToggle: 1
+- metaLeft: 1
+- metaRight: 1
+- note: 1
+- noteText: 1
+- planDescription: 1
+- priceNote: 1
+- pullQuote: 1
+- pullQuoteAuthor: 1
+- ratingScore: 1
+- rubricChip: 1
+- separator: 1
+- successText: 1
+- successTitle: 1
+- text: 1
+- verifiedBadge: 1
+
+## Legacy Aliases (should migrate)
+
+- ctaButton: 9 — alias → primaryButton
+- ctaButtonText: 6 — alias → primaryButton
+- badge: 2 — alias → badgeText
+- ctaButton1: 2 — alias → primaryButton
+- ctaButton2: 2 — alias → secondaryButton
+
+## Discouraged Keys
+
+- footerButton: 1 — Footer CTA должен быть primaryButton/secondaryButton или отдельный семантический ключ + регистрация в registry.
+
+## Unknown / Not In Canon (review)
+
+- priceText: 5
+- oldPriceText: 4
+- planBadge: 4
+- planName: 4
+- breakdown: 3
+- lineTotal: 3
+- rowGroupLabel: 3
+- rowHint: 3
+- rowLabel: 3
+- totalLabel: 3
+- totalValue: 3
+- authorName: 2
+- feature: 2
+- meta: 2
+- qtyLabel: 2
+- slideButton: 2
+- slideMeta: 2
+- slideSubtitle: 2
+- slideTitle: 2
+- statsLabel: 2
+- statsValue: 2
+- accordionIcon: 1
+- asideText: 1
+- asideTitle: 1
+- authorBio: 1
+- authorRole: 1
+- billingHint: 1
+- cellText: 1
+- featureItem: 1
+- footerButton: 1
+- itemToggle: 1
+- metaLeft: 1
+- metaRight: 1
+- note: 1
+- noteText: 1
+- planDescription: 1
+- priceNote: 1
+- pullQuote: 1
+- pullQuoteAuthor: 1
+- ratingScore: 1
+- rubricChip: 1
+- separator: 1
+- text: 1
+- verifiedBadge: 1
+
+## Files (per block)
+
+- about-photo-text-01: ctaButton, kicker, subtitle, title
+- advantages-magazine-01: 
+- advantages-magazine-11: 
+- code-codepen-01: 
+- code-embed-01: 
+- code-inline-01: 
+- code-widgets-01: 
+- contacts-magazine-01: 
+- contacts-magazine-02: 
+- design-block-01: 
+- divider-marquee-01: separator
+- estimate-calculator-01: breakdown, ctaButton1, ctaButton2, itemMeta, itemTitle, itemToggle, lineTotal, note, qtyLabel, subtitle, title, totalLabel, totalValue
+- faq-accordion-01: accordionIcon, itemText, itemTitle, subtitle, title
+- faq-magazine-01: itemSubtitle, itemTitle, kicker, subtitle, title
+- faq-magazine-05: asideText, asideTitle, itemSubtitle, itemTitle, kicker, subtitle, title
+- footer-magazine-01: footerLink, footerText, footerTitle
+- footer-magazine-03: footerButton, footerLink, footerText, footerTitle
+- form-project-01: consentText, fieldInput, fieldLabel, submitButton, successText, successTitle, text, title
+- gallery-magazine-02: 
+- gallery-magazine-04: 
+- grids-bento-01: 
+- hero-cover-04: badge, feature, meta, panel, primaryButton, secondaryButton, statsLabel, statsValue, subtitle, title
+- hero-magazine-01: kicker, primaryButton, subtitle, title
+- hero-reference-01: badge, badgeSurface, feature, mediaSurface, meta, panel, primaryButton, secondaryButton, statsLabel, statsValue, subtitle, title
+- hero-split-illustration-01: body, mediaSurface, primaryButton, title
+- hero-video-01: kicker, primaryButton, secondaryButton, subtitle, title
+- media-video-grid-01: subtitle, title
+- media-video-spotlight-01: body, itemText, subtitle, title
+- media-video-stories-01: subtitle, title
+- menu-magazine-01: 
+- menu-magazine-02: navLink, navTitle
+- page-article-toc-01: authorBio, authorName, authorRole, body, coverCaption, kicker, lead, menuLink, menuTitle, metaLeft, metaRight, pullQuote, pullQuoteAuthor, rubricChip, title
+- page-policy-01: body, intro, menuLink, menuTitle, subtitle, title
+- partners-team-01: itemSubtitle, itemText, itemTitle, kicker, subtitle, title
+- partners-team-02: itemSubtitle, itemTitle, kicker, subtitle, title
+- pricing-calculator-01: breakdown, ctaButton, ctaButtonText, itemMeta, itemTitle, lineTotal, noteText, qtyLabel, subtitle, title, totalLabel, totalValue
+- pricing-cards-01: billingHint, ctaButton, ctaButtonText, featureItem, oldPriceText, planBadge, planDescription, planName, priceNote, priceText, subtitle, title
+- pricing-table-01: cellText, ctaButton, ctaButtonText, oldPriceText, planBadge, planName, priceText, rowGroupLabel, rowHint, rowLabel, subtitle, title
+- products-catalog-07: 
+- slider-coverflow-01: kicker, slideMeta, slideSubtitle, slideTitle, subtitle, title
+- slider-splitreveal-01: kicker, slideButton, slideMeta, slideSubtitle, slideTitle, subtitle, title
+- steps-magazine-01: 
+- test-sandbox-01: body, panel, primaryButton, subtitle, title
+- testimonials-magazine-01: ctaButton, itemLink, itemMeta, itemName, itemTag, itemText, ratingScore, subtitle, title, verifiedBadge
+- text-accent-01: itemText, kicker, lead, title

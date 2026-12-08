@@ -1,0 +1,218 @@
+#!/usr/bin/env node
+
+import fs from 'node:fs/promises'
+import path from 'node:path'
+
+const ROOT = process.cwd()
+const BLOCKS_DIR = path.join(ROOT, 'frontend', 'src', 'blocks')
+const OUT_FILE = path.join(ROOT, 'frontend', 'src', 'core', 'generatedBlockLoaders.ts')
+const OUT_META_FILE = path.join(ROOT, 'frontend', 'src', 'core', 'generatedBlockMeta.ts')
+
+const IGNORE_DIRS = new Set([
+  '_shared',
+  '_template',
+  // template / internal helpers
+  'hero-base-template',
+])
+
+function isDirentDirectory(d) {
+  return d && typeof d === 'object' && d.isDirectory && d.isDirectory()
+}
+
+function extractExportName(indexSrc) {
+  // Prefer typed BlockDefinition export
+  const typed = indexSrc.match(/export\s+const\s+([A-Za-z0-9_]+)\s*:\s*BlockDefinition\s*=\s*\{/)
+  if (typed) return typed[1]
+
+  // Fallback: first exported const object literal
+  const plain = indexSrc.match(/export\s+const\s+([A-Za-z0-9_]+)\s*=\s*\{/)
+  if (plain) return plain[1]
+
+  return null
+}
+
+function extractIdLiteral(indexSrc) {
+  const m = indexSrc.match(/\bid\s*:\s*['"]([^'"]+)['"]/)
+  return m ? String(m[1] || '').trim() : null
+}
+
+const ALLOWED_CATEGORIES = new Set([
+  'hero',
+  'menu',
+  'about',
+  'advantages',
+  'features',
+  'grids',
+  'steps',
+  'team',
+  'partners',
+  'testimonials',
+  'text',
+  'page',
+  'gallery',
+  'sliders',
+  'media',
+  'code',
+  'shop',
+  'pricing',
+  'divider',
+  'form',
+  'faq',
+  'contacts',
+  'footer',
+  'custom',
+])
+
+function extractStringLiteralProp(indexSrc, propName) {
+  const re = new RegExp(`\\b${propName}\\s*:\\s*(['\"` + '`' + `])([^'\"` + '`' + `]+)\\1`)
+  const m = indexSrc.match(re)
+  if (!m) return null
+  const raw = String(m[2] || '').trim()
+  if (!raw) return null
+  // Ignore template strings with interpolation.
+  if (raw.includes('${')) return null
+  return raw
+}
+
+function extractBoolProp(indexSrc, propName) {
+  const re = new RegExp(`\\b${propName}\\s*:\\s*(true|false)\\b`)
+  const m = indexSrc.match(re)
+  if (!m) return null
+  return String(m[1]) === 'true'
+}
+
+function extractStringArrayProp(indexSrc, propName) {
+  const re = new RegExp(`\\b${propName}\\s*:\\s*\\[([^\\]]*)\\]`)
+  const m = indexSrc.match(re)
+  if (!m) return null
+  const body = String(m[1] || '')
+  const vals = []
+  for (const sm of body.matchAll(/['\"]([^'\"]+)['\"]/g)) {
+    const v = String(sm[1] || '').trim()
+    if (v) vals.push(v)
+  }
+  return vals.length ? vals : null
+}
+
+function humanizeId(id) {
+  return String(id || '')
+    .split('-')
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ')
+    .trim()
+}
+
+async function main() {
+  let entries
+  try {
+    entries = await fs.readdir(BLOCKS_DIR, { withFileTypes: true })
+  } catch (e) {
+    console.error(`[generate-block-registry] Failed to read: ${BLOCKS_DIR}`)
+    throw e
+  }
+
+  const blocks = []
+  const warnings = []
+
+  for (const ent of entries) {
+    if (!isDirentDirectory(ent)) continue
+    const dirName = ent.name
+    if (!dirName || dirName.startsWith('.')) continue
+    if (IGNORE_DIRS.has(dirName)) continue
+
+    const blockDir = path.join(BLOCKS_DIR, dirName)
+    const indexPath = path.join(blockDir, 'index.ts')
+
+    try {
+      await fs.access(indexPath)
+    } catch {
+      continue
+    }
+
+    const src = await fs.readFile(indexPath, 'utf8')
+    const exportName = extractExportName(src)
+    if (!exportName) {
+      warnings.push(`${dirName}: не смог определить export const ... из index.ts`)
+      continue
+    }
+
+    const idLiteral = extractIdLiteral(src)
+    if (idLiteral && idLiteral !== dirName) {
+      warnings.push(`${dirName}: id в BlockDefinition = "${idLiteral}" (не совпадает с именем папки)`)
+    }
+
+    const name = extractStringLiteralProp(src, 'name') || humanizeId(dirName)
+    const categoryRaw = extractStringLiteralProp(src, 'category')
+    const category = categoryRaw && ALLOWED_CATEGORIES.has(categoryRaw) ? categoryRaw : 'custom'
+    if (categoryRaw && !ALLOWED_CATEGORIES.has(categoryRaw)) {
+      warnings.push(`${dirName}: category="${categoryRaw}" не входит в допустимый список (используем "custom")`)
+    }
+
+    const description = extractStringLiteralProp(src, 'description') || ''
+    const version = extractStringLiteralProp(src, 'version') || '1.0.0'
+    const premium =
+      extractBoolProp(src, 'premium') ??
+      extractBoolProp(src, 'isPremium') ??
+      false
+
+    const tags = extractStringArrayProp(src, 'tags')
+    const preview = extractStringLiteralProp(src, 'preview') || extractStringLiteralProp(src, 'screenshot') || `/screenshots/${dirName}.jpg`
+
+    blocks.push({
+      id: dirName,
+      exportName,
+      meta: {
+        id: dirName,
+        name,
+        category,
+        premium,
+        description,
+        version,
+        ...(tags ? { tags } : {}),
+        ...(preview ? { preview } : {}),
+      },
+    })
+  }
+
+  blocks.sort((a, b) => a.id.localeCompare(b.id))
+
+  const header = `// THIS FILE IS AUTO-GENERATED by scripts/generate-block-registry.mjs\n// DO NOT EDIT MANUALLY.\n\nimport type { BlockDefinition } from '@/types'\n\nexport type BlockLoader = () => Promise<BlockDefinition>\n\nexport const BLOCK_LOADERS: Record<string, BlockLoader> = {\n`
+
+  const body = blocks
+    .map((b) => `  '${b.id}': async () => (await import('@/blocks/${b.id}')).${b.exportName},`)
+    .join('\n')
+
+  const footer = `\n}\n`
+
+  const out = header + body + footer
+
+  const metaHeader = `// THIS FILE IS AUTO-GENERATED by scripts/generate-block-registry.mjs\n// DO NOT EDIT MANUALLY.\n\nimport type { BlockMeta } from '@/types'\n\nexport const BLOCK_META: Record<string, BlockMeta> = {\n`
+  const metaBody = blocks
+    .map((b) => {
+      const m = b.meta
+      const tags = Array.isArray(m.tags) ? `,\n    tags: ${JSON.stringify(m.tags)}` : ''
+      const preview = m.preview ? `,\n    preview: ${JSON.stringify(m.preview)}` : ''
+      return `  '${b.id}': {\n    id: ${JSON.stringify(m.id)},\n    name: ${JSON.stringify(m.name)},\n    category: ${JSON.stringify(m.category)},\n    premium: ${m.premium ? 'true' : 'false'},\n    description: ${JSON.stringify(m.description)},\n    version: ${JSON.stringify(m.version)}${tags}${preview}\n  },`
+    })
+    .join('\n')
+  const metaFooter = `\n}\n`
+  const metaOut = metaHeader + metaBody + metaFooter
+
+  await fs.mkdir(path.dirname(OUT_FILE), { recursive: true })
+  await fs.writeFile(OUT_FILE, out, 'utf8')
+  await fs.writeFile(OUT_META_FILE, metaOut, 'utf8')
+
+  console.log(`[generate-block-registry] Wrote ${path.relative(ROOT, OUT_FILE)} (${blocks.length} blocks)`) 
+  console.log(`[generate-block-registry] Wrote ${path.relative(ROOT, OUT_META_FILE)} (${blocks.length} blocks)`) 
+  if (warnings.length) {
+    console.warn(`\n[generate-block-registry] Warnings (${warnings.length}):`) 
+    for (const w of warnings.slice(0, 50)) console.warn(`- ${w}`)
+    if (warnings.length > 50) console.warn(`… ещё ${warnings.length - 50}`)
+  }
+}
+
+main().catch((e) => {
+  console.error('[generate-block-registry] Failed:', e)
+  process.exitCode = 1
+})

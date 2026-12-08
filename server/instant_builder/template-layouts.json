@@ -1,0 +1,153 @@
+{
+  "templates": [
+    {
+      "templateKey": "landing_default",
+      "updatedAt": "2026-03-09T12:00:00+00:00",
+      "slots": [
+        {
+          "key": "hero",
+          "components": [
+            {
+              "type": "schema_block",
+              "title": "Главная новость",
+              "blockType": "news-featured-01",
+              "schemaKind": "collection",
+              "preset": "news_featured",
+              "contentModel": "news",
+              "entityType": "news",
+              "contentTypeId": "news",
+              "limit": 4,
+              "sort": "date_desc",
+              "view": "cards",
+              "featuredOnly": true,
+              "settings": {
+                "title": "Главная новость",
+                "subtitle": "Крупный featured-блок для первой публикации и боковой колонки новостей.",
+                "showCategory": true,
+                "showDate": true,
+                "showExcerpt": true
+              }
+            }
+          ]
+        },
+        {
+          "key": "content_top",
+          "components": [
+            {
+              "type": "schema_block",
+              "title": "Лента событий",
+              "blockType": "news-timeline-01",
+              "schemaKind": "collection",
+              "preset": "news_timeline",
+              "contentModel": "news",
+              "entityType": "news",
+              "contentTypeId": "news",
+              "limit": 5,
+              "sort": "date_desc",
+              "view": "compact",
+              "featuredOnly": false,
+              "settings": {
+                "title": "Лента событий",
+                "subtitle": "Вертикальная новостная линия на базе composable schema block.",
+                "showCategory": true,
+                "showDate": true,
+                "showExcerpt": true
+              }
+            },
+            {
+              "type": "schema_block",
+              "title": "Статьи и гайды",
+              "blockType": "articles-list-01",
+              "schemaKind": "collection",
+              "preset": "articles_list",
+              "contentModel": "article",
+              "entityType": "articles",
+              "contentTypeId": "articles",
+              "limit": 4,
+              "sort": "date_desc",
+              "view": "compact",
+              "featuredOnly": false,
+              "settings": {
+                "title": "Статьи и гайды",
+                "subtitle": "Полезные материалы, инструкции и кейсы из InstantCMS.",
+                "showCategory": true,
+                "showDate": true,
+                "showExcerpt": true
+              }
+            }
+          ]
+        },
+        {
+          "key": "content_bottom",
+          "components": [
+            {
+              "type": "schema_block",
+              "title": "Популярные товары",
+              "blockType": "catalog-cards-01",
+              "schemaKind": "collection",
+              "preset": "catalog_cards",
+              "contentModel": "catalog",
+              "entityType": "catalog",
+              "contentTypeId": "catalog",
+              "limit": 3,
+              "sort": "popular",
+              "view": "cards",
+              "featuredOnly": true,
+              "settings": {
+                "title": "Популярные товары",
+                "subtitle": "Каталожные карточки с универсальным runtime и ценой.",
+                "showPrice": true,
+                "showExcerpt": true
+              }
+            }
+          ]
+        },
+        {
+          "key": "footer_extra",
+          "components": [
+            {
+              "type": "schema_block",
+              "title": "Команда",
+              "blockType": "team-grid-01",
+              "schemaKind": "collection",
+              "preset": "team_grid",
+              "contentModel": "person",
+              "entityType": "team",
+              "contentTypeId": "team",
+              "limit": 3,
+              "sort": "manual",
+              "view": "compact",
+              "featuredOnly": false,
+              "settings": {
+                "title": "Команда",
+                "subtitle": "Участники проекта в виде командной сетки.",
+                "showBios": true
+              }
+            },
+            {
+              "type": "schema_block",
+              "title": "Короткие новости",
+              "blockType": "news-compact-01",
+              "schemaKind": "collection",
+              "preset": "news_compact",
+              "contentModel": "news",
+              "entityType": "news",
+              "contentTypeId": "news",
+              "limit": 4,
+              "sort": "date_desc",
+              "view": "compact",
+              "featuredOnly": false,
+              "settings": {
+                "title": "Короткие новости",
+                "subtitle": "Компактный список новостей для хвоста страницы или сайд-зоны.",
+                "showCategory": true,
+                "showDate": true,
+                "showExcerpt": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

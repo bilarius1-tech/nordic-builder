@@ -1,0 +1,92 @@
+{
+  "title": {
+    "type": "text",
+    "label": "Заголовок",
+    "default": "Война и Мир",
+    "placeholder": "Введите заголовок...",
+    "maxLength": 100
+  },
+  "subtitle": {
+    "type": "textarea",
+    "label": "Подзаголовок",
+    "default": "Роман-эпопея Льва Николаевича Толстого, описывающий русское общество в эпоху войн против Наполеона",
+    "placeholder": "Введите подзаголовок...",
+    "rows": 3,
+    "maxLength": 300
+  },
+  "badge": {
+    "type": "text",
+    "label": "Бейдж (над заголовком)",
+    "default": "Том Первый",
+    "placeholder": "Необязательно"
+  },
+  "showDivider": {
+    "type": "boolean",
+    "label": "Показать разделитель",
+    "default": true
+  },
+  "buttonText": {
+    "type": "text",
+    "label": "Текст кнопки",
+    "default": "Начать чтение",
+    "placeholder": "Текст кнопки"
+  },
+  "buttonLink": {
+    "type": "text",
+    "label": "Ссылка кнопки",
+    "default": "#",
+    "placeholder": "#section или https://..."
+  },
+  "showButton": {
+    "type": "boolean",
+    "label": "Показать кнопку",
+    "default": true
+  },
+  "textAlign": {
+    "type": "select",
+    "label": "Выравнивание текста",
+    "default": "center",
+    "options": [
+      { "label": "По центру", "value": "center" },
+      { "label": "Слева", "value": "left" },
+      { "label": "Справа", "value": "right" }
+    ]
+  },
+
+  "titleDesktopPx": {
+    "type": "number",
+    "label": "Типографика: заголовок — desktop",
+    "default": 128,
+    "min": 24,
+    "max": 200,
+    "step": 1,
+    "unit": "px"
+  },
+  "titleMobilePx": {
+    "type": "number",
+    "label": "Типографика: заголовок — mobile",
+    "default": 60,
+    "min": 18,
+    "max": 140,
+    "step": 1,
+    "unit": "px"
+  },
+  "subtitleDesktopPx": {
+    "type": "number",
+    "label": "Типографика: подзаголовок — desktop",
+    "default": 24,
+    "min": 10,
+    "max": 64,
+    "step": 1,
+    "unit": "px"
+  },
+  "subtitleMobilePx": {
+    "type": "number",
+    "label": "Типографика: подзаголовок — mobile",
+    "default": 20,
+    "min": 10,
+    "max": 48,
+    "step": 1,
+    "unit": "px"
+  }
+}

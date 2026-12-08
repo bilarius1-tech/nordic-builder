@@ -1,0 +1,8 @@
+*
+!dist
+!deploy/apache-site.conf
+!server
+!__auth_api.php
+!__admin_api.php
+!__forms_api.php
+!__telegram_webhook.php

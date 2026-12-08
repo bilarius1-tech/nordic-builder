@@ -1,0 +1,14 @@
+{
+  "templates": [
+    {
+      "key": "landing_default",
+      "title": "Landing Default",
+      "slots": [
+        { "key": "hero", "label": "Hero zone", "allowedWidgets": ["template_slot", "source", "schema_block", "builder_block"] },
+        { "key": "content_top", "label": "Content top", "allowedWidgets": ["source", "template_slot", "schema_block", "builder_block"] },
+        { "key": "content_bottom", "label": "Content bottom", "allowedWidgets": ["source", "template_slot", "schema_block", "builder_block"] },
+        { "key": "footer_extra", "label": "Footer extra", "allowedWidgets": ["template_slot", "schema_block", "builder_block"] }
+      ]
+    }
+  ]
+}

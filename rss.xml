@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Nordic Builder — Новый Российский конструктор сайтов — Devlog</title>
+    <link>https://nordic-builder.ru/blog/</link>
+    <description>Nordic Builder — локальный Российский конструктор сайтов: собираете страницы из блоков, настраиваете дизайн и экспортируете статический сайт в ZIP. Никакой привязки к платформе — просто загружаете на свой хостинг.</description>
+    <language>ru</language>
+    <lastBuildDate>Sun, 01 Mar 2026 23:05:45 +0000</lastBuildDate>
+    <generator>Nordic Builder</generator>
+    <item>
+      <title>Делаем админку проекта: контроль блоков и настройки</title>
+      <link>https://nordic-builder.ru/blog/admin-soon/</link>
+      <guid isPermaLink="true">https://nordic-builder.ru/blog/admin-soon/</guid>
+      <pubDate>Wed, 14 Jan 2026 00:00:00 +0000</pubDate>
+      <description><![CDATA[В планах: статусы блоков (новые/платные/популярные), загрузка превью, SEO и дневник разработчика.]]></description>
+      <content:encoded><![CDATA[Следующий большой шаг — админка проекта.
+
+Хотим: скрывать/помечать блоки, управлять категориями, вести devlog и выводить новости на главной.]]></content:encoded>
+    </item>
+    <item>
+      <title>Добавили вкладку «Этапы» и 6 новых блоков</title>
+      <link>https://nordic-builder.ru/blog/steps-blocks/</link>
+      <guid isPermaLink="true">https://nordic-builder.ru/blog/steps-blocks/</guid>
+      <pubDate>Tue, 13 Jan 2026 00:00:00 +0000</pubDate>
+      <description><![CDATA[Шесть современных журнальных блоков процесса: иконки, изображения, hover-zoom, аккуратная типографика.]]></description>
+      <content:encoded><![CDATA[В библиотеке появились блоки «Этапы» (6 вариантов).
+
+Фишки:
+• современный editorial-стиль
+• адаптив
+• контролы цветов
+• красивые превью]]></content:encoded>
+    </item>
+    <item>
+      <title>Запуск Nordic Builder: первые итоги</title>
+      <link>https://nordic-builder.ru/blog/start/</link>
+      <guid isPermaLink="true">https://nordic-builder.ru/blog/start/</guid>
+      <pubDate>Sat, 10 Jan 2026 00:00:00 +0000</pubDate>
+      <description><![CDATA[Собрали основу редактора, библиотеку блоков и экспорт в ZIP. Дальше — админка и платные блоки.]]></description>
+      <content:encoded><![CDATA[Сегодня мы выкатили базовую версию Nordic Builder.
+
+• Есть редактор страниц и блоков
+• Есть экспорт в ZIP (HTML/CSS/медиа)
+• Есть превью блоков и скриншоты
+
+Дальше — админка проекта и блог разработки.]]></content:encoded>
+    </item>
+    <item>
+      <title>Починили экспорт: теперь сайт с CSS и медиа</title>
+      <link>https://nordic-builder.ru/blog/export-fixed/</link>
+      <guid isPermaLink="true">https://nordic-builder.ru/blog/export-fixed/</guid>
+      <pubDate>Mon, 12 Jan 2026 00:00:00 +0000</pubDate>
+      <description><![CDATA[Экспорт больше не отдаёт «голый текст». Добавили копирование публичных файлов и совместимость с file://.]]></description>
+      <content:encoded><![CDATA[Главная боль: при локальном открытии (file://) иногда не грузились стили.
+
+Мы сделали экспорт устойчивым:
+• переписываем пути в ./assets
+• убираем crossorigin для локальных файлов
+• копируем картинки из корня (favicon, /1.jpg и т.п.)]]></content:encoded>
+    </item>
+  </channel>
+</rss>

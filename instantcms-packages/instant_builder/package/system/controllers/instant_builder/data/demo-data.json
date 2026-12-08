@@ -1,0 +1,72 @@
+{
+  "items": [
+    {
+      "entityType": "news",
+      "contentTypeId": "news",
+      "categoryId": "company-news",
+      "featured": true,
+      "popularity": 95,
+      "manualOrder": 10,
+      "id": "news_release_2026",
+      "title": "Запустили CMS-first dynamic blocks",
+      "excerpt": "Новый слой binding позволяет блокам тянуть данные InstantCMS без ручного дублирования контента.",
+      "image": "/2149429041.jpg",
+      "url": "/blog/cms-first-dynamic-blocks",
+      "publishedAt": "2026-03-09",
+      "category": { "id": "company-news", "label": "Новости компании", "slug": "company-news" },
+      "badges": ["релиз", "instantcms"],
+      "extra": { "author": "Nordic Builder Team" }
+    },
+    {
+      "entityType": "articles",
+      "contentTypeId": "articles",
+      "categoryId": "guides",
+      "featured": true,
+      "popularity": 81,
+      "manualOrder": 10,
+      "id": "article_builder_widgets",
+      "title": "Как встроить конструктор лендингов в InstantCMS",
+      "excerpt": "Разбираем схему блока, виджетов и runtime binding без ломки существующих шаблонов.",
+      "image": "/7.jpg",
+      "url": "/articles/builder-in-instantcms",
+      "publishedAt": "2026-03-06",
+      "category": { "id": "guides", "label": "Гайды", "slug": "guides" },
+      "badges": ["guide"],
+      "extra": { "readingTime": "8 мин" }
+    },
+    {
+      "entityType": "catalog",
+      "contentTypeId": "catalog",
+      "categoryId": "stairs",
+      "featured": true,
+      "popularity": 90,
+      "manualOrder": 10,
+      "id": "catalog_nordic_oak",
+      "title": "Лестница Nordic Oak",
+      "excerpt": "Дубовая лестница с чистой геометрией и лёгким визуальным профилем.",
+      "image": "/5.jpg",
+      "url": "/catalog/nordic-oak",
+      "publishedAt": "2026-03-01",
+      "category": { "id": "stairs", "label": "Лестницы", "slug": "stairs" },
+      "badges": ["хит", "дуб"],
+      "extra": { "price": "от 189 000 ₽" }
+    },
+    {
+      "entityType": "team",
+      "contentTypeId": "team",
+      "categoryId": "management",
+      "featured": true,
+      "popularity": 70,
+      "manualOrder": 10,
+      "id": "team_alexey",
+      "title": "Алексей Никитин",
+      "excerpt": "Координирует команду и отвечает за стратегию продукта.",
+      "image": "/fotos/our-team-01.jpg",
+      "url": "/team/alexey-nikitin",
+      "publishedAt": "2026-02-10",
+      "category": { "id": "management", "label": "Руководство", "slug": "management" },
+      "badges": ["lead"],
+      "extra": { "role": "Руководитель проектов" }
+    }
+  ]
+}
